@@ -1956,11 +1956,28 @@ header.header-visible {
     content: "PORTFOLIO";
 
     position: fixed;
-    top: 50%;
+
+    /* 画面下から20pxの位置に固定 */
+    bottom: 20px;
     left: 50%;
 
-    transform:
-        translate(-50%, -50%);
+    /* 横方向だけ中央揃え */
+    transform: translateX(-50%);
+
+    font-size:
+        clamp(110px, 20vw, 360px);
+
+    font-weight: 900;
+    line-height: 0.8;
+    letter-spacing: -0.07em;
+    white-space: nowrap;
+
+    color:
+        rgba(255, 255, 255, 0.025);
+
+    pointer-events: none;
+    user-select: none;
+    z-index: -1;
 
     /*
         画面幅に合わせて文字サイズを変える
