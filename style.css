@@ -1825,16 +1825,12 @@ header.header-visible {
 
 /* ========================================
    第5段階
-   名前演出全体をフェードアウト
+   表示位置を変えずにフェードアウト
 ======================================== */
 
-/*
-    回答を表示したあと、
-    名前・質問・回答をまとめて消す
-*/
 .name-story.story-fade-out .name-full,
 .name-story.story-fade-out .name-question,
-.name-story.story-fa*e-out .name-answer {
+.name-story.story-fade-out .name-answer {
     opacity: 0;
     filter: blur(10px);
 }
