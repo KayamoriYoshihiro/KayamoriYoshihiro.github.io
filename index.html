@@ -165,6 +165,9 @@
     </footer>
 
 <script>
+    const body =
+        document.body;
+
     const header =
         document.querySelector("header");
 
@@ -172,23 +175,16 @@
         document.querySelector(".name-story");
 
     /*
-        元のIndexページをidで取得する
+        スクロール進捗表示
     */
+    const progressFill =
+        document.querySelector(".story-progress-fill");
 
-    /*
-    スクロール進捗表示
-    */
-const progressFill =
-    document.querySelector(".story-progress-fill");
+    const progressDot =
+        document.querySelector(".story-progress-dot");
 
-const progressDot =
-    document.querySelector(".story-progress-dot");
-
-const progressNumber =
-    document.querySelector(".story-progress-number");
-
-    const homeMain =
-        document.querySelector("#home-content");
+    const progressNumber =
+        document.querySelector(".story-progress-number");
 
     function updateScrollAnimation() {
         const scrollPosition =
@@ -197,69 +193,81 @@ const progressNumber =
         const screenHeight =
             window.innerHeight;
 
+        /* --------------------------------
+           各演出を開始する位置
+        -------------------------------- */
+
         /*
-            各演出を開始するスクロール位置
+            「榧森」だけ残す
         */
         const familyStart =
             screenHeight * 0.35;
 
+        /*
+            質問を表示する
+        */
         const questionStart =
             screenHeight * 0.90;
 
+        /*
+            回答を表示する
+        */
         const answerStart =
             screenHeight * 1.80;
 
         /*
-            回答を表示してから、
-            画面高さの約80%分スクロールすると
-            フェードアウトを開始する
+            名前・質問・回答を消す
         */
         const fadeOutStart =
             screenHeight * 2.60;
 
-            /* --------------------------------
-                スクロール進捗を計算
-            -------------------------------- */
+        /*
+            回答が消えたあと、
+            もう少しスクロールしてから
+            Indexページを表示する
+        */
+        const indexStart =
+            screenHeight * 3.10;
 
-/*
-    0～fadeOutStartを
-    0～100%へ変換する
-*/
-const storyProgress =
-    Math.min(
-        Math.max(
-            scrollPosition / fadeOutStart,
-            0
-        ),
-        1
-    );
+        /* --------------------------------
+           スクロール進捗
+        -------------------------------- */
 
-const progressPercent =
-    storyProgress * 100;
+        /*
+            最後のIndex表示地点を100%とする
+        */
+        const storyProgress =
+            Math.min(
+                Math.max(
+                    scrollPosition / indexStart,
+                    0
+                ),
+                1
+            );
 
-/*
-    線を下へ伸ばす
-*/
-progressFill.style.height =
-    `${progressPercent}%`;
+        const progressPercent =
+            storyProgress * 100;
 
-/*
-    丸印を線に沿って移動する
-*/
-progressDot.style.top =
-    `${progressPercent}%`;
+        if (progressFill) {
+            progressFill.style.height =
+                `${progressPercent}%`;
+        }
 
-/*
-    数字を00～100で表示する
-*/
-progressNumber.textContent =
-    String(
-        Math.round(progressPercent)
-    ).padStart(2, "0");
+        if (progressDot) {
+            progressDot.style.top =
+                `${progressPercent}%`;
+        }
+
+        if (progressNumber) {
+            progressNumber.textContent =
+                String(
+                    Math.round(progressPercent)
+                ).padStart(2, "0");
+        }
 
         /* --------------------------------
            第2段階
-           「由浩」を消して「榧森」だけ残す
+           「由浩」を消す
         -------------------------------- */
 
         if (scrollPosition >= familyStart) {
@@ -292,7 +300,7 @@ progressNumber.textContent =
 
         /* --------------------------------
            第5段階
-           名前・質問・回答をフェードアウト
+           名前・質問・回答を消す
         -------------------------------- */
 
         if (scrollPosition >= fadeOutStart) {
@@ -302,23 +310,15 @@ progressNumber.textContent =
         }
 
         /* --------------------------------
-           元のIndexページが見え始めたら
-           ヘッダーを表示する
+           第6段階
+           Indexページをフェード表示
         -------------------------------- */
 
-        const homePosition =
-            homeMain.getBoundingClientRect();
-
-        /*
-            Indexページの上端が
-            画面下から150pxほど入ったら表示
-        */
-        const headerStartPosition =
-            window.innerHeight - 150;
-
-        if (homePosition.top <= headerStartPosition) {
+        if (scrollPosition >= indexStart) {
+            body.classList.add("index-visible");
             header.classList.add("header-visible");
         } else {
+            body.classList.remove("index-visible");
             header.classList.remove("header-visible");
         }
     }
@@ -335,11 +335,10 @@ progressNumber.textContent =
     );
 
     /*
-        再読み込み時にも、
-        現在位置に合った状態を反映する
+        ページを途中で再読み込みしても、
+        現在位置に合った表示にする
     */
     updateScrollAnimation();
-
 </script>
 
 </body>
