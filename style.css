@@ -1617,35 +1617,49 @@ header.header-visible {
 }
 
 /* ========================================
-   名前の読み方 スクロールストーリー
+   名前の読み方 スクロール演出
 ======================================== */
 
 /*
-    演出に必要なスクロール距離を確保する。
-    画面約3.2枚分の高さ。
+    名前演出全体のスクロール距離。
+
+    380vhは画面約3.8枚分。
+    回答を表示してからもスクロールする余裕を持たせる。
 */
-.home-main {
-    min-height: 320vh;
-    overflow: visible;
+.name-story-section {
+    position: relative;
+
+    width: 100%;
+    max-width: none;
+
+    min-height: 380vh;
+
+    margin: 0;
+    padding: 0;
 }
 
 /*
-    名前・質問・回答を画面中央に固定する領域。
-    スクロールしても位置は動かない。
+    演出内容を画面中央に固定する。
+
+    position: fixedではなくstickyなので、
+    セクションの終端に到達すると
+    自然に上へ流れていく。
 */
 .name-story {
-    position: fixed;
-    top: 50%;
-    left: 50%;
+    position: sticky;
+    top: 0;
 
-    width: min(1100px, calc(100% - 40px));
-    min-height: 300px;
+    width: 100%;
+    height: 100vh;
+    min-height: 600px;
 
-    transform: translate(-50%, -50%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
 
-    z-index: 20;
-    pointer-events: none;
+    overflow: hidden;
     text-align: center;
+    pointer-events: none;
 }
 
 /* ========================================
@@ -1657,7 +1671,7 @@ header.header-visible {
     top: 50%;
     left: 50%;
 
-    width: 100%;
+    width: min(1100px, calc(100% - 40px));
     margin: 0;
 
     transform: translate(-50%, -50%);
@@ -1667,17 +1681,12 @@ header.header-visible {
     letter-spacing: -7px;
     white-space: nowrap;
 
-    opacity: 1;
-
     transition:
         transform 0.9s ease,
         opacity 0.9s ease,
         filter 0.9s ease;
 }
 
-/*
-    姓と名を分けて制御するための設定
-*/
 .family-name,
 .given-name {
     display: inline-block;
@@ -1688,13 +1697,7 @@ header.header-visible {
         filter 0.9s ease;
 }
 
-/* 最初は両方表示 */
-.family-name {
-    opacity: 1;
-}
-
 .given-name {
-    opacity: 1;
     margin-left: 0.15em;
 }
 
@@ -1707,7 +1710,7 @@ header.header-visible {
     position: absolute;
     left: 50%;
 
-    width: 100%;
+    width: min(900px, calc(100% - 40px));
     margin: 0;
 
     transform: translate(-50%, 25px);
@@ -1721,24 +1724,24 @@ header.header-visible {
     transition:
         transform 0.9s ease,
         opacity 0.9s ease,
-        filter 0.9s ease;
+        filter 0.9s ease,
+        top 0.9s ease;
 }
 
-/* 質問は名前の下へ表示 */
 .name-question {
     top: calc(50% + 95px);
+
     color: #aeb9c5;
     font-size: clamp(18px, 2.2vw, 30px);
 }
 
-/* 回答は質問より下へ表示 */
 .name-answer {
     top: calc(50% + 145px);
+
     color: #f5f7fa;
     font-size: clamp(21px, 2.8vw, 38px);
 }
 
-/* Q. と A. の色 */
 .story-prefix {
     color: #69d2ff;
     font-weight: 800;
@@ -1750,9 +1753,6 @@ header.header-visible {
    「榧森」だけ残す
 ======================================== */
 
-/*
-    由浩だけをフェードアウトする
-*/
 .name-story.show-family .given-name {
     opacity: 0;
     filter: blur(9px);
@@ -1760,8 +1760,8 @@ header.header-visible {
 }
 
 /*
-    由浩が消えた後、
-    榧森を中央へ移動させる。
+    「由浩」が消えた分だけ
+    「榧森」を中央方向へ移動する
 */
 .name-story.show-family .family-name {
     transform: translateX(0.65em);
@@ -1773,7 +1773,11 @@ header.header-visible {
 ======================================== */
 
 .name-story.show-question .name-full {
-    transform: translate(-50%, calc(-50% - 45px));
+    transform:
+        translate(
+            -50%,
+            calc(-50% - 45px)
+        );
 }
 
 .name-story.show-question .name-question {
@@ -1784,76 +1788,78 @@ header.header-visible {
 
 /* ========================================
    第4段階
-   答えを表示する
+   回答を表示する
 ======================================== */
 
 .name-story.show-answer .name-full {
-    transform: translate(-50%, calc(-50% - 75px));
+    transform:
+        translate(
+            -50%,
+            calc(-50% - 75px)
+        );
 }
 
 .name-story.show-answer .name-question {
     top: calc(50% + 65px);
+
     opacity: 0.55;
+    filter: blur(0);
+
     transform: translate(-50%, 0);
 }
 
 .name-story.show-answer .name-answer {
     opacity: 1;
     filter: blur(0);
+
     transform: translate(-50%, 0);
 }
 
 /* ========================================
-   演出完了後
+   元のIndexページ
 ======================================== */
 
 /*
-    最後までスクロールしたら、
-    名前のストーリー全体をフェードアウトする。
-*/
-.name-story.story-finished {
-    opacity: 0;
-    visibility: hidden;
+    名前演出の下へ普通に配置する。
 
-    transition:
-        opacity 0.8s ease,
-        visibility 0.8s ease;
+    opacityやanimationは使用しないので、
+    スクロールした分だけ下から入ってくる。
+*/
+.home-main {
+    position: relative;
+
+    min-height: 100vh;
+    max-width: 1180px;
+
+    margin: 0 auto;
+    padding: 160px 30px 80px;
+
+    display: flex;
+    align-items: center;
+
+    overflow: hidden;
+
+    /*
+        名前演出との境界を自然にする
+    */
+    background:
+        linear-gradient(
+            180deg,
+            #202833 0%,
+            #18212b 100%
+        );
 }
 
-/* ========================================
-   最初は通常のHOME要素を薄くする
-======================================== */
-
+/*
+    元のIndex画面は最初から通常表示する。
+    画面外の下にあるため、最初は見えない。
+*/
 .home-label,
 .home-name,
 .home-links,
 .home-decoration {
-    transition:
-        opacity 0.8s ease,
-        transform 0.8s ease;
-}
-
-/*
-    名前演出中は既存要素を隠して、
-    名前とQ&Aを見やすくする。
-*/
-.home-page:not(.story-complete) .home-label,
-.home-page:not(.story-complete) .original-home-title,
-.home-page:not(.story-complete) .home-name,
-.home-page:not(.story-complete) .home-links {
-    opacity: 0;
-    pointer-events: none;
-}
-
-/*
-    演出完了後に通常要素を表示する。
-*/
-.home-page.story-complete .home-label,
-.home-page.story-complete .original-home-title,
-.home-page.story-complete .home-name,
-.home-page.story-complete .home-links {
     opacity: 1;
-    pointer-events: auto;
+    visibility: visible;
 }
 
 /* ========================================
@@ -1861,13 +1867,20 @@ header.header-visible {
 ======================================== */
 
 @media (max-width: 768px) {
+    .name-story-section {
+        min-height: 360vh;
+    }
+
     .name-story {
-        width: calc(100% - 24px);
-        min-height: 240px;
+        min-height: 500px;
     }
 
     .name-full {
-        font-size: clamp(48px, 16vw, 70px);
+        width: calc(100% - 24px);
+
+        font-size:
+            clamp(48px, 16vw, 70px);
+
         letter-spacing: -4px;
     }
 
@@ -1884,6 +1897,12 @@ header.header-visible {
     .name-story.show-answer .name-question {
         top: calc(50% + 45px);
     }
+
+    .home-main {
+        padding:
+            150px 20px
+            80px;
+    }
 }
 
 /* 動きを減らす設定を使用している端末への対応 */
@@ -1895,63 +1914,5 @@ header.header-visible {
     .name-answer,
     header {
         transition-duration: 0.01ms;
-    }
-}
-
-/* ========================================
-   演出終了後の元のIndexページ
-======================================== */
-
-/*
-    演出中は元のIndex用タイトルを非表示にする
-*/
-.original-home-title {
-    opacity: 0;
-    visibility: hidden;
-    transform: translateY(25px);
-
-    transition:
-        opacity 0.9s ease,
-        transform 0.9s ease,
-        visibility 0.9s ease;
-}
-
-/*
-    演出が完了したら、
-    元のIndex用タイトルを表示する
-*/
-.home-page.story-complete .original-home-title {
-    opacity: 1;
-    visibility: visible;
-    transform: translateY(0);
-}
-
-/*
-    演出終了後は、
-    home-mainを元の1画面分の高さへ戻す
-*/
-.home-page.story-complete .home-main {
-    min-height: 100vh;
-    overflow: hidden;
-}
-
-/*
-    元のIndexページ全体をフェードインさせる
-*/
-.home-page.story-complete .home-content {
-    animation: showOriginalHome 1s ease forwards;
-}
-
-@keyframes showOriginalHome {
-    from {
-        opacity: 0;
-        transform: translateY(30px);
-        filter: blur(7px);
-    }
-
-    to {
-        opacity: 1;
-        transform: translateY(0);
-        filter: blur(0);
     }
 }

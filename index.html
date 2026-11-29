@@ -61,75 +61,81 @@
             </p>
 
 
-<!-- スクロールで変化する名前演出 -->
-<div class="name-story">
+<!-- ========================================
+     名前の読み方 スクロール演出
+======================================== -->
+<section class="name-story-section">
 
-    <!-- 最初に表示するフルネーム -->
-    <h1 class="name-full">
-        <span class="family-name">榧森</span>
-        <span class="given-name">由浩</span>
-    </h1>
+    <!--
+        この要素が画面内に固定される
+        sectionを抜けると自然に上へ流れる
+    -->
+    <div class="name-story">
 
-    <!-- 質問 -->
-    <p class="name-question">
-        <span class="story-prefix">Q.</span>
-        なんと読むんですか？
-    </p>
+        <!-- 最初に表示するフルネーム -->
+        <h1 class="name-full">
+            <span class="family-name">榧森</span>
+            <span class="given-name">由浩</span>
+        </h1>
 
-    <!-- 回答 -->
-    <p class="name-answer">
-        <span class="story-prefix">A.</span>
-        カヤモリです。
-    </p>
+        <!-- 質問 -->
+        <p class="name-question">
+            <span class="story-prefix">Q.</span>
+            なんと読むんですか？
+        </p>
+
+        <!-- 回答 -->
+        <p class="name-answer">
+            <span class="story-prefix">A.</span>
+            カヤモリです。
+        </p>
 
     </div>
 
-    <!-- 演出終了後に表示する元の見出し -->
-    <h1 class="original-home-title">
-        榧森 由浩
-    </h1>
+</section>
 
-    <p class="home-name">
-        KAYAMORI YOSHIHIRO
-    </p>
+<!-- ========================================
+     元のIndexページ
+======================================== -->
+<main class="home-main" id="home-content">
 
+    <div class="home-content">
 
-            <div class="home-links">
+        <p class="home-label">
+            GAME PROGRAMMER PORTFOLIO
+        </p>
 
-                <a href="about.html"
-                   class="home-button">
+        <h1>
+            榧森 由浩
+        </h1>
 
-                    ABOUT ME
+        <p class="home-name">
+            KAYAMORI YOSHIHIRO
+        </p>
 
-                    <span>
-                        ↗
-                    </span>
+        <div class="home-links">
 
-                </a>
+            <a href="about.html"
+               class="home-button">
+                ABOUT ME
+                <span>↗</span>
+            </a>
 
-
-                <a href="works.html"
-                   class="home-button secondary">
-
-                    MY WORKS
-
-                    <span>
-                        ↗
-                    </span>
-
-                </a>
-
-            </div>
+            <a href="works.html"
+               class="home-button secondary">
+                MY WORKS
+                <span>↗</span>
+            </a>
 
         </div>
 
+    </div>
 
-        <div class="home-decoration">
-            PORTFOLIO
-        </div>
+    <div class="home-decoration">
+        PORTFOLIO
+    </div>
 
-    </main>
-
+</main>
 
     <footer>
 
@@ -140,112 +146,89 @@
     </footer>
 
 <script>
-    const header = document.querySelector("header");
-    const nameStory = document.querySelector(".name-story");
-    const body = document.body;
+    const header =
+        document.querySelector("header");
 
-    /*
-        一度演出が終了したかを記録する
-    */
-    let storyCompleted = false;
+    const storySection =
+        document.querySelector(".name-story-section");
 
-    function completeStory() {
-        /*
-            すでに完了していたら何もしない
-        */
-        if (storyCompleted) {
-            return;
-        }
+    const nameStory =
+        document.querySelector(".name-story");
 
-        storyCompleted = true;
-
-        /*
-            名前演出をフェードアウト
-        */
-        nameStory.classList.add("story-finished");
-
-        /*
-            元のIndexページを表示
-        */
-        body.classList.add("story-complete");
-
-        /*
-            ヘッダーを表示したままにする
-        */
-        header.classList.add("header-visible");
-
-        /*
-            home-mainが100vhに戻ったあと、
-            ページ先頭へ戻す
-        */
-        requestAnimationFrame(() => {
-            window.scrollTo({
-                top: 0,
-                behavior: "smooth"
-            });
-        });
-    }
+    const homeMain =
+        document.querySelector(".home-main");
 
     function updateScrollAnimation() {
         /*
-            演出完了後は、スクロール演出を更新しない。
-            これにより先頭へ戻っても最初から再生されない。
+            名前演出セクションの開始位置から
+            どれだけスクロールしたかを取得する
         */
-        if (storyCompleted) {
-            return;
-        }
+        const sectionTop =
+            storySection.offsetTop;
 
-        const scrollPosition = window.scrollY;
-        const screenHeight = window.innerHeight;
+        const scrollPosition =
+            Math.max(0, window.scrollY - sectionTop);
+
+        const screenHeight =
+            window.innerHeight;
 
         /*
-            各演出を開始するスクロール位置
+            各演出の開始位置
         */
-        const familyStart = screenHeight * 0.35;
-        const questionStart = screenHeight * 0.85;
-        const answerStart = screenHeight * 1.45;
-        const finishStart = screenHeight * 2.15;
+        const familyStart =
+            screenHeight * 0.35;
 
-        /* --------------------------------
-           第2段階
-           「由浩」を消して「榧森」を残す
-        -------------------------------- */
+        const questionStart =
+            screenHeight * 0.85;
 
+        const answerStart =
+            screenHeight * 1.45;
+
+        /*
+            第2段階
+            「榧森」だけ残す
+        */
         if (scrollPosition >= familyStart) {
             nameStory.classList.add("show-family");
         } else {
             nameStory.classList.remove("show-family");
         }
 
-        /* --------------------------------
-           第3段階
-           質問を表示する
-        -------------------------------- */
-
+        /*
+            第3段階
+            質問を表示する
+        */
         if (scrollPosition >= questionStart) {
             nameStory.classList.add("show-question");
         } else {
             nameStory.classList.remove("show-question");
         }
 
-        /* --------------------------------
-           第4段階
-           答えを表示する
-        -------------------------------- */
-
+        /*
+            第4段階
+            回答を表示する
+        */
         if (scrollPosition >= answerStart) {
             nameStory.classList.add("show-answer");
         } else {
             nameStory.classList.remove("show-answer");
         }
 
-        /* --------------------------------
-           演出完了
-           元のIndexページへ切り替える
-        -------------------------------- */
+        /*
+            元のIndexページが画面下から
+            少し見え始めたタイミングで
+            ヘッダーを表示する
+        */
+        const homePosition =
+            homeMain.getBoundingClientRect();
 
-        if (scrollPosition >= finishStart) {
-            completeStory();
+        const headerStartPosition =
+            window.innerHeight * 0.85;
+
+        if (homePosition.top <= headerStartPosition) {
+            header.classList.add("header-visible");
+        } else {
+            header.classList.remove("header-visible");
         }
     }
 
@@ -261,6 +244,5 @@
     );
 
     updateScrollAnimation();
-</script>
-</body>
+</script></body>
 </html>
