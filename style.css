@@ -1632,7 +1632,7 @@ header.header-visible {
     width: 100%;
     max-width: none;
 
-    min-height: 400vh;
+    min-height: 470vh;
 
     margin: 0;
     padding: 0;
@@ -1927,7 +1927,7 @@ header.header-visible {
 
 @media (max-width: 768px) {
     .name-story-section {
-        min-height: 400vh;
+        min-height: 470vh;
     }
 
     .name-full {
