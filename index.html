@@ -61,15 +61,28 @@
             </p>
 
 
-<h1 class="scroll-name">
-    <span class="scroll-name-full">
-        榧森 由浩
-    </span>
+<!-- スクロールで変化する名前演出 -->
+<div class="name-story">
 
-    <span class="scroll-name-short">
-        榧森 　　
-    </span>
-</h1>
+    <!-- 最初に表示するフルネーム -->
+    <h1 class="name-full">
+        <span class="family-name">榧森</span>
+        <span class="given-name">由浩</span>
+    </h1>
+
+    <!-- 質問 -->
+    <p class="name-question">
+        <span class="story-prefix">Q.</span>
+        なんと読むんですか？
+    </p>
+
+    <!-- 回答 -->
+    <p class="name-answer">
+        <span class="story-prefix">A.</span>
+        カヤモリです。
+    </p>
+
+</div>
 
 
             <p class="home-name">
@@ -124,44 +137,71 @@
 
 <script>
     const header = document.querySelector("header");
-    const scrollName = document.querySelector(".scroll-name");
+    const nameStory = document.querySelector(".name-story");
+    const body = document.body;
 
     function updateScrollAnimation() {
+        /*
+            画面の高さを基準にすることで、
+            4KやフルHDでも近いタイミングで切り替わる。
+        */
         const scrollPosition = window.scrollY;
+        const screenHeight = window.innerHeight;
 
         /*
-            100px以上スクロールしたら
-            ヘッダーを表示する
+            各演出を開始するスクロール位置
         */
-        if (scrollPosition >= 100) {
+        const familyStart = screenHeight * 0.35;
+        const questionStart = screenHeight * 0.85;
+        const answerStart = screenHeight * 1.45;
+        const finishStart = screenHeight * 2.15;
+
+        /* --------------------------------
+           第2段階
+           「由浩」を消して「榧森」を残す
+        -------------------------------- */
+
+        if (scrollPosition >= familyStart) {
+            nameStory.classList.add("show-family");
+        } else {
+            nameStory.classList.remove("show-family");
+        }
+
+        /* --------------------------------
+           第3段階
+           質問を表示する
+        -------------------------------- */
+
+        if (scrollPosition >= questionStart) {
+            nameStory.classList.add("show-question");
+        } else {
+            nameStory.classList.remove("show-question");
+        }
+
+        /* --------------------------------
+           第4段階
+           答えとヘッダーを表示する
+        -------------------------------- */
+
+        if (scrollPosition >= answerStart) {
+            nameStory.classList.add("show-answer");
             header.classList.add("header-visible");
         } else {
+            nameStory.classList.remove("show-answer");
             header.classList.remove("header-visible");
         }
 
-        /*
-            200px以上スクロールしたら
+        /* --------------------------------
+           演出完了
+           名前演出を消して通常画面を表示
+        -------------------------------- */
 
-            榧森由浩
-                ↓
-            榧森
-
-            へフェードで切り替える
-        */
-        if (scrollPosition >= 200) {
-            scrollName.classList.add("show-short");
+        if (scrollPosition >= finishStart) {
+            nameStory.classList.add("story-finished");
+            body.classList.add("story-complete");
         } else {
-            scrollName.classList.remove("show-short");
-        }
-
-        /*
-            600px以上スクロールしたら
-            名前全体をフェードアウトする
-        */
-        if (scrollPosition >= 600) {
-            scrollName.classList.add("name-hidden");
-        } else {
-            scrollName.classList.remove("name-hidden");
+            nameStory.classList.remove("story-finished");
+            body.classList.remove("story-complete");
         }
     }
 
@@ -171,10 +211,16 @@
         { passive: true }
     );
 
+    window.addEventListener(
+        "resize",
+        updateScrollAnimation
+    );
+
     /*
-        ページを再読み込みしたとき、
-        途中のスクロール位置でも正しい表示にする
+        再読み込み時にも、
+        現在のスクロール位置に合わせる。
     */
     updateScrollAnimation();
-</script></body>
+</script>
+</body>
 </html>

@@ -1617,25 +1617,43 @@ header.header-visible {
 }
 
 /* ========================================
-   固定表示される名前
+   名前の読み方 スクロールストーリー
 ======================================== */
 
 /*
-    名前を固定表示するため、
-    HOME画面にスクロールできる高さを持たせる
+    演出に必要なスクロール距離を確保する。
+    画面約3.2枚分の高さ。
 */
 .home-main {
-    min-height: 180vh;
+    min-height: 320vh;
     overflow: visible;
 }
 
 /*
-    「榧森由浩」と「榧森」を入れる共通領域
+    名前・質問・回答を画面中央に固定する領域。
+    スクロールしても位置は動かない。
 */
-.scroll-name {
+.name-story {
     position: fixed;
+    top: 50%;
+    left: 50%;
 
-    /* 画面の中央に固定 */
+    width: min(1100px, calc(100% - 40px));
+    min-height: 300px;
+
+    transform: translate(-50%, -50%);
+
+    z-index: 20;
+    pointer-events: none;
+    text-align: center;
+}
+
+/* ========================================
+   名前
+======================================== */
+
+.name-full {
+    position: absolute;
     top: 50%;
     left: 50%;
 
@@ -1644,95 +1662,196 @@ header.header-visible {
 
     transform: translate(-50%, -50%);
 
-    text-align: center;
+    font-size: clamp(70px, 11vw, 150px);
+    line-height: 1;
+    letter-spacing: -7px;
     white-space: nowrap;
 
-    z-index: 20;
-    pointer-events: none;
+    opacity: 1;
 
-    /*
-        既存の .home-content h1 の
-        margin-bottomを打ち消す
-    */
-    margin-bottom: 0;
+    transition:
+        transform 0.9s ease,
+        opacity 0.9s ease,
+        filter 0.9s ease;
 }
 
 /*
-    2つの名前を同じ位置へ重ねる
+    姓と名を分けて制御するための設定
 */
-.scroll-name-full,
-.scroll-name-short {
+.family-name,
+.given-name {
+    display: inline-block;
+
+    transition:
+        transform 0.9s ease,
+        opacity 0.9s ease,
+        filter 0.9s ease;
+}
+
+/* 最初は両方表示 */
+.family-name {
+    opacity: 1;
+}
+
+.given-name {
+    opacity: 1;
+    margin-left: 0.15em;
+}
+
+/* ========================================
+   質問と回答
+======================================== */
+
+.name-question,
+.name-answer {
     position: absolute;
-    top: 50%;
     left: 50%;
 
-    display: block;
+    width: 100%;
+    margin: 0;
 
-    transform: translate(-50%, -50%);
+    transform: translate(-50%, 25px);
+
+    font-weight: 600;
+    letter-spacing: 0.08em;
+
+    opacity: 0;
+    filter: blur(7px);
+
+    transition:
+        transform 0.9s ease,
+        opacity 0.9s ease,
+        filter 0.9s ease;
+}
+
+/* 質問は名前の下へ表示 */
+.name-question {
+    top: calc(50% + 95px);
+    color: #aeb9c5;
+    font-size: clamp(18px, 2.2vw, 30px);
+}
+
+/* 回答は質問より下へ表示 */
+.name-answer {
+    top: calc(50% + 145px);
+    color: #f5f7fa;
+    font-size: clamp(21px, 2.8vw, 38px);
+}
+
+/* Q. と A. の色 */
+.story-prefix {
+    color: #69d2ff;
+    font-weight: 800;
+    margin-right: 0.25em;
+}
+
+/* ========================================
+   第2段階
+   「榧森」だけ残す
+======================================== */
+
+/*
+    由浩だけをフェードアウトする
+*/
+.name-story.show-family .given-name {
+    opacity: 0;
+    filter: blur(9px);
+    transform: translateX(30px);
+}
+
+/*
+    由浩が消えた後、
+    榧森を中央へ移動させる。
+*/
+.name-story.show-family .family-name {
+    transform: translateX(0.65em);
+}
+
+/* ========================================
+   第3段階
+   質問を表示する
+======================================== */
+
+.name-story.show-question .name-full {
+    transform: translate(-50%, calc(-50% - 45px));
+}
+
+.name-story.show-question .name-question {
+    opacity: 1;
+    filter: blur(0);
+    transform: translate(-50%, 0);
+}
+
+/* ========================================
+   第4段階
+   答えを表示する
+======================================== */
+
+.name-story.show-answer .name-full {
+    transform: translate(-50%, calc(-50% - 75px));
+}
+
+.name-story.show-answer .name-question {
+    top: calc(50% + 65px);
+    opacity: 0.55;
+    transform: translate(-50%, 0);
+}
+
+.name-story.show-answer .name-answer {
+    opacity: 1;
+    filter: blur(0);
+    transform: translate(-50%, 0);
+}
+
+/* ========================================
+   演出完了後
+======================================== */
+
+/*
+    最後までスクロールしたら、
+    名前のストーリー全体をフェードアウトする。
+*/
+.name-story.story-finished {
+    opacity: 0;
+    visibility: hidden;
+
     transition:
         opacity 0.8s ease,
-        transform 0.8s ease,
-        filter 0.8s ease;
+        visibility 0.8s ease;
+}
+
+/* ========================================
+   最初は通常のHOME要素を薄くする
+======================================== */
+
+.home-label,
+.home-name,
+.home-links,
+.home-decoration {
+    transition:
+        opacity 0.8s ease,
+        transform 0.8s ease;
 }
 
 /*
-    最初に表示するフルネーム
+    名前演出中は既存要素を隠して、
+    名前とQ&Aを見やすくする。
 */
-.scroll-name-full {
+.home-page:not(.story-complete) .home-label,
+.home-page:not(.story-complete) .home-name,
+.home-page:not(.story-complete) .home-links {
+    opacity: 0;
+    pointer-events: none;
+}
+
+/*
+    演出完了後に通常要素を表示する。
+*/
+.home-page.story-complete .home-label,
+.home-page.story-complete .home-name,
+.home-page.story-complete .home-links {
     opacity: 1;
-    filter: blur(0);
-}
-
-/*
-    最初は「榧森」を非表示
-*/
-.scroll-name-short {
-    opacity: 0;
-
-    transform:
-        transl*te(-50%, -45%);
-
-    filter: blur(8px);
-}
-
-/*
-    スクロール途中の状態
-    榧森由浩をフェードアウト
-*/
-.scroll-name.show-short .scroll-name-full {
-    opacity: 0;
-
-    transform:
-        translate(-50%, -55%);
-
-    filter: blur(8px);
-}
-
-/*
-    スクロール途中の状態
-    榧森をフェードイン
-*/
-.scroll-name.show-short .scroll-name-short {
-    opacity: 1;
-
-    transform:
-        translate(-50%, -50%);
-
-    filter: blur(0);
-}
-
-/*
-    さらにスクロールした後は
-    名前全体をフェードアウト
-*/
-.scroll-name.name-hidden .scroll-name-full,
-.scroll-name.name-hidden .scroll-name-short {
-    opacity: 0;
-
-    transform:
-        translate(-50%, -55%);
-
-    filter: blur(8px);
+    pointer-events: auto;
 }
 
 /* ========================================
@@ -1740,8 +1859,39 @@ header.header-visible {
 ======================================== */
 
 @media (max-width: 768px) {
-    .scroll-name {
-        font-size: 55px;
-        letter-spacing: -3px;
+    .name-story {
+        width: calc(100% - 24px);
+        min-height: 240px;
+    }
+
+    .name-full {
+        font-size: clamp(48px, 16vw, 70px);
+        letter-spacing: -4px;
+    }
+
+    .name-question {
+        top: calc(50% + 65px);
+        font-size: 17px;
+    }
+
+    .name-answer {
+        top: calc(50% + 110px);
+        font-size: 22px;
+    }
+
+    .name-story.show-answer .name-question {
+        top: calc(50% + 45px);
+    }
+}
+
+/* 動きを減らす設定を使用している端末への対応 */
+@media (prefers-reduced-motion: reduce) {
+    .name-full,
+    .family-name,
+    .given-name,
+    .name-question,
+    .name-answer,
+    header {
+        transition-duration: 0.01ms;
     }
 }
