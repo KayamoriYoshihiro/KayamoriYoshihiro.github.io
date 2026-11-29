@@ -61,9 +61,15 @@
             </p>
 
 
-            <h1>
-                榧森 由浩
-            </h1>
+<h1 class="scroll-name">
+    <span class="scroll-name-full">
+        榧森由浩
+    </span>
+
+    <span class="scroll-name-short">
+        榧森
+    </span>
+</h1>
 
 
             <p class="home-name">
@@ -116,21 +122,59 @@
 
     </footer>
 
-    <script>
-        const header = document.querySelector("header");
+<script>
+    const header = document.querySelector("header");
+    const scrollName = document.querySelector(".scroll-name");
 
-        function updateHeaderVisibility() {
-            if (window.scrollY >= 100) {
-                header.classList.add("header-visible");
-            } else {
-                header.classList.remove("header-visible");
-            }
+    function updateScrollAnimation() {
+        const scrollPosition = window.scrollY;
+
+        /*
+            100px以上スクロールしたら
+            ヘッダーを表示する
+        */
+        if (scrollPosition >= 100) {
+            header.classList.add("header-visible");
+        } else {
+            header.classList.remove("header-visible");
         }
 
-        window.addEventListener("scroll", updateHeaderVisibility);
+        /*
+            200px以上スクロールしたら
 
-        // ページ読み込み時にも状態を確認
-        updateHeaderVisibility();
-    </script>
-</body>
+            榧森由浩
+                ↓
+            榧森
+
+            へフェードで切り替える
+        */
+        if (scrollPosition >= 200) {
+            scrollName.classList.add("show-short");
+        } else {
+            scrollName.classList.remove("show-short");
+        }
+
+        /*
+            600px以上スクロールしたら
+            名前全体をフェードアウトする
+        */
+        if (scrollPosition >= 600) {
+            scrollName.classList.add("name-hidden");
+        } else {
+            scrollName.classList.remove("name-hidden");
+        }
+    }
+
+    window.addEventListener(
+        "scroll",
+        updateScrollAnimation,
+        { passive: true }
+    );
+
+    /*
+        ページを再読み込みしたとき、
+        途中のスクロール位置でも正しい表示にする
+    */
+    updateScrollAnimation();
+</script></body>
 </html>

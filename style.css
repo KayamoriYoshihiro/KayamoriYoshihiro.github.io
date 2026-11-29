@@ -1615,3 +1615,133 @@ header.header-visible {
     opacity: 1;
     pointer-events: auto;
 }
+
+/* ========================================
+   固定表示される名前
+======================================== */
+
+/*
+    名前を固定表示するため、
+    HOME画面にスクロールできる高さを持たせる
+*/
+.home-main {
+    min-height: 180vh;
+    overflow: visible;
+}
+
+/*
+    「榧森由浩」と「榧森」を入れる共通領域
+*/
+.scroll-name {
+    position: fixed;
+
+    /* 画面の中央に固定 */
+    top: 50%;
+    left: 50%;
+
+    width: 100%;
+    margin: 0;
+
+    transform: translate(-50%, -50%);
+
+    text-align: center;
+    white-space: nowrap;
+
+    z-index: 20;
+    pointer-events: none;
+
+    /*
+        既存の .home-content h1 の
+        margin-bottomを打ち消す
+    */
+    margin-bottom: 0;
+}
+
+/*
+    2つの名前を同じ位置へ重ねる
+*/
+.scroll-name-full,
+.scroll-name-short {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+
+    display: block;
+
+    transform: translate(-50%, -50%);
+    transition:
+        opacity 0.8s ease,
+        transform 0.8s ease,
+        filter 0.8s ease;
+}
+
+/*
+    最初に表示するフルネーム
+*/
+.scroll-name-full {
+    opacity: 1;
+    filter: blur(0);
+}
+
+/*
+    最初は「榧森」を非表示
+*/
+.scroll-name-short {
+    opacity: 0;
+
+    transform:
+        transl*te(-50%, -45%);
+
+    filter: blur(8px);
+}
+
+/*
+    スクロール途中の状態
+    榧森由浩をフェードアウト
+*/
+.scroll-name.show-short .scroll-name-full {
+    opacity: 0;
+
+    transform:
+        translate(-50%, -55%);
+
+    filter: blur(8px);
+}
+
+/*
+    スクロール途中の状態
+    榧森をフェードイン
+*/
+.scroll-name.show-short .scroll-name-short {
+    opacity: 1;
+
+    transform:
+        translate(-50%, -50%);
+
+    filter: blur(0);
+}
+
+/*
+    さらにスクロールした後は
+    名前全体をフェードアウト
+*/
+.scroll-name.name-hidden .scroll-name-full,
+.scroll-name.name-hidden .scroll-name-short {
+    opacity: 0;
+
+    transform:
+        translate(-50%, -55%);
+
+    filter: blur(8px);
+}
+
+/* ========================================
+   スマートフォン
+======================================== */
+
+@media (max-width: 768px) {
+    .scroll-name {
+        font-size: 55px;
+        letter-spacing: -3px;
+    }
+}
