@@ -82,12 +82,16 @@
         カヤモリです。
     </p>
 
-</div>
+    </div>
 
+    <!-- 演出終了後に表示する元の見出し -->
+    <h1 class="original-home-title">
+        榧森 由浩
+    </h1>
 
-            <p class="home-name">
-                KAYAMORI YOSHIHIRO
-            </p>
+    <p class="home-name">
+        KAYAMORI YOSHIHIRO
+    </p>
 
 
             <div class="home-links">
@@ -140,11 +144,57 @@
     const nameStory = document.querySelector(".name-story");
     const body = document.body;
 
+    /*
+        一度演出が終了したかを記録する
+    */
+    let storyCompleted = false;
+
+    function completeStory() {
+        /*
+            すでに完了していたら何もしない
+        */
+        if (storyCompleted) {
+            return;
+        }
+
+        storyCompleted = true;
+
+        /*
+            名前演出をフェードアウト
+        */
+        nameStory.classList.add("story-finished");
+
+        /*
+            元のIndexページを表示
+        */
+        body.classList.add("story-complete");
+
+        /*
+            ヘッダーを表示したままにする
+        */
+        header.classList.add("header-visible");
+
+        /*
+            home-mainが100vhに戻ったあと、
+            ページ先頭へ戻す
+        */
+        requestAnimationFrame(() => {
+            window.scrollTo({
+                top: 0,
+                behavior: "smooth"
+            });
+        });
+    }
+
     function updateScrollAnimation() {
         /*
-            画面の高さを基準にすることで、
-            4KやフルHDでも近いタイミングで切り替わる。
+            演出完了後は、スクロール演出を更新しない。
+            これにより先頭へ戻っても最初から再生されない。
         */
+        if (storyCompleted) {
+            return;
+        }
+
         const scrollPosition = window.scrollY;
         const screenHeight = window.innerHeight;
 
@@ -180,28 +230,22 @@
 
         /* --------------------------------
            第4段階
-           答えとヘッダーを表示する
+           答えを表示する
         -------------------------------- */
 
         if (scrollPosition >= answerStart) {
             nameStory.classList.add("show-answer");
-            header.classList.add("header-visible");
         } else {
             nameStory.classList.remove("show-answer");
-            header.classList.remove("header-visible");
         }
 
         /* --------------------------------
            演出完了
-           名前演出を消して通常画面を表示
+           元のIndexページへ切り替える
         -------------------------------- */
 
         if (scrollPosition >= finishStart) {
-            nameStory.classList.add("story-finished");
-            body.classList.add("story-complete");
-        } else {
-            nameStory.classList.remove("story-finished");
-            body.classList.remove("story-complete");
+            completeStory();
         }
     }
 
@@ -216,10 +260,6 @@
         updateScrollAnimation
     );
 
-    /*
-        再読み込み時にも、
-        現在のスクロール位置に合わせる。
-    */
     updateScrollAnimation();
 </script>
 </body>

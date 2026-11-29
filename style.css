@@ -1838,6 +1838,7 @@ header.header-visible {
     名前とQ&Aを見やすくする。
 */
 .home-page:not(.story-complete) .home-label,
+.home-page:not(.story-complete) .original-home-title,
 .home-page:not(.story-complete) .home-name,
 .home-page:not(.story-complete) .home-links {
     opacity: 0;
@@ -1848,6 +1849,7 @@ header.header-visible {
     演出完了後に通常要素を表示する。
 */
 .home-page.story-complete .home-label,
+.home-page.story-complete .original-home-title,
 .home-page.story-complete .home-name,
 .home-page.story-complete .home-links {
     opacity: 1;
@@ -1893,5 +1895,63 @@ header.header-visible {
     .name-answer,
     header {
         transition-duration: 0.01ms;
+    }
+}
+
+/* ========================================
+   演出終了後の元のIndexページ
+======================================== */
+
+/*
+    演出中は元のIndex用タイトルを非表示にする
+*/
+.original-home-title {
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(25px);
+
+    transition:
+        opacity 0.9s ease,
+        transform 0.9s ease,
+        visibility 0.9s ease;
+}
+
+/*
+    演出が完了したら、
+    元のIndex用タイトルを表示する
+*/
+.home-page.story-complete .original-home-title {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+/*
+    演出終了後は、
+    home-mainを元の1画面分の高さへ戻す
+*/
+.home-page.story-complete .home-main {
+    min-height: 100vh;
+    overflow: hidden;
+}
+
+/*
+    元のIndexページ全体をフェードインさせる
+*/
+.home-page.story-complete .home-content {
+    animation: showOriginalHome 1s ease forwards;
+}
+
+@keyframes showOriginalHome {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+        filter: blur(7px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+        filter: blur(0);
     }
 }
