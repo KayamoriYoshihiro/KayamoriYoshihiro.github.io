@@ -1,181 +1,86 @@
 /* ========================================
-   RESET
+   AWARDS PAGE
 ======================================== */
 
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
-
-html {
-    scroll-behavior: smooth;
-}
-
-body {
+.awards-page {
     min-height: 100vh;
-
-    background:
-        linear-gradient(
-            180deg,
-            #202833 0%,
-            #18212b 100%
-        );
-
-    color: #f5f7fa;
-
-    font-family:
-        "Segoe UI",
-        "Yu Gothic",
-        "Hiragino Kaku Gothic ProN",
-        sans-serif;
-
-    line-height: 1.8;
+    padding-top: 190px;
+    padding-bottom: 150px;
 }
 
-a {
-    color: inherit;
-    text-decoration: none;
+.awards-page-title {
+    margin-bottom: 90px;
 }
 
-img {
-    display: block;
-    width: 100%;
+.awards-page-title h1 {
+    margin-bottom: 25px;
+
+    font-size: clamp(60px, 9vw, 110px);
+    line-height: 1;
+    letter-spacing: -5px;
+}
+
+.awards-page-title > p:last-child {
+    color: #8e9aa8;
+    font-size: 15px;
+    letter-spacing: 2px;
 }
 
 /* ========================================
-   HEADER
+   AWARD LIST
 ======================================== */
 
-header {
-    position: fixed;
-    top: 0;
-    left: 0;
+.award-list {
+    border-top:
+        1px solid rgba(255, 255, 255, 0.12);
+}
 
-    width: 100%;
+.award-item {
+    display: grid;
+    grid-template-columns: 160px 1fr;
+    gap: 40px;
 
-    z-index: 1000;
-
-    background:
-        rgba(32, 40, 51, 0.82);
-
-    backdrop-filter: blur(18px);
-    -webkit-backdrop-filter: blur(18px);
+    padding: 38px 10px;
 
     border-bottom:
-        1px solid rgba(255, 255, 255, 0.08);
-}
-
-.header-inner {
-    width: min(1180px, calc(100% - 60px));
-
-    margin: 0 auto;
-    padding: 18px 0;
-
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-}
-
-/* ========================================
-   LOGO
-======================================== */
-
-.logo {
-    display: inline-block;
-
-    color: #f5f7fa;
-
-    font-size: 14px;
-    font-weight: 800;
-    letter-spacing: 3px;
+        1px solid rgba(255, 255, 255, 0.12);
 
     transition:
-        color 0.25s ease;
+        padding-left 0.25s ease,
+        background 0.25s ease;
 }
 
-.logo:hover {
+.award-item:hover {
+    padding-left: 20px;
+
+    background:
+        rgba(255, 255, 255, 0.025);
+}
+
+.award-date {
     color: #69d2ff;
-}
-
-/* ========================================
-   NAVIGATION
-======================================== */
-
-nav {
-    display: flex;
-    gap: 35px;
-}
-
-nav a {
-    color: #bcc6d2;
-
-    font-size: 11px;
-    font-weight: 600;
+    font-size: 22px;
+    font-weight: 700;
     letter-spacing: 2px;
-
-    transition:
-        color 0.25s ease;
 }
 
-nav a:hover {
-    color: #69d2ff;
-}
-
-/* ========================================
-   COMMON SECTION
-======================================== */
-
-section {
-    width: min(1180px, calc(100% - 60px));
-    max-width: none;
-
-    margin-left: auto;
-    margin-right: auto;
-
-    padding-left: 0;
-    padding-right: 0;
-}
-
-.section-number {
-    margin-bottom: 16px;
+.award-type {
+    margin-bottom: 8px;
 
     color: #69d2ff;
-
-    font-size: 11px;
+    font-size: 10px;
     font-weight: 700;
     letter-spacing: 3px;
 }
 
-/* ========================================
-   FOOTER
-======================================== */
-
-footer {
-    width: min(1180px, calc(100% - 60px));
-
-    margin: 0 auto;
-    padding: 50px 0 65px;
-
-    display: flex;
-    justify-content: space-between;
-
-    border-top:
-        1px solid rgba(255, 255, 255, 0.09);
-
-    color: #768390;
-
-    font-size: 10px;
-    letter-spacing: 2px;
+.award-content h3 {
+    margin-bottom: 8px;
+    font-size: 22px;
 }
 
-footer a {
-    transition:
-        color 0.25s ease;
-}
-
-footer a:hover {
-    color: #69d2ff;
+.award-content > p:last-child {
+    color: #929daa;
+    font-size: 14px;
 }
 
 /* ========================================
@@ -197,20 +102,6 @@ footer a:hover {
         letter-spacing: -3px;
     }
 
-    .awards {
-        padding-top: 90px;
-        padding-bottom: 110px;
-    }
-
-    .awards-header {
-        display: block;
-        margin-bottom: 40px;
-    }
-
-    .awards-intro {
-        margin-top: 20px;
-    }
-
     .award-item {
         grid-template-columns: 1fr;
         gap: 12px;
@@ -219,110 +110,5 @@ footer a:hover {
 
     .award-item:hover {
         padding-left: 5px;
-    }
-}
-
-/* ========================================
-   PAGE BOTTOM FOOTER
-   ページ最下部だけに表示
-======================================== */
-
-/*
-    ページが短い場合でも、
-    フッターを画面下に配置しやすくする
-*/
-body {
-    min-height: 100vh;
-
-    display: flex;
-    flex-direction: column;
-}
-
-/*
-    通常ページではmainが残りの高さを使う
-*/
-body > main {
-    flex: 1 0 auto;
-}
-
-/*
-    position: fixedは使用しない。
-
-    HTML上でmainの後ろに置かれているため、
-    ページ最下部までスクロールしたときだけ表示される。
-*/
-body > footer,
-body.about-body > footer,
-body.hobby-page > footer,
-body.home-page > footer {
-    position: relative;
-    left: auto;
-    right: auto;
-    bottom: auto;
-
-    flex: 0 0 auto;
-
-    width: 100%;
-    max-width: none;
-    height: 42px;
-
-    margin: 0;
-    padding:
-        0 max(
-            30px,
-            calc((100vw - 1180px) / 2)
-        );
-
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-
-    transform: none;
-
-    border-top:
-        1px solid rgba(255, 255, 255, 0.07);
-
-    background:
-        rgba(24, 33, 43, 0.94);
-
-    color: #768390;
-
-    font-size: 9px;
-    letter-spacing: 1.8px;
-
-    z-index: 1;
-}
-
-body > footer p {
-    margin: 0;
-}
-
-body > footer a {
-    color: #768390;
-
-    transition:
-        color 0.25s ease;
-}
-
-body > footer a:hover {
-    color: #69d2ff;
-}
-
-/* ========================================
-   FOOTER SMARTPHONE
-======================================== */
-
-@media (max-width: 768px) {
-    body > footer,
-    body.about-body > footer,
-    body.hobby-page > footer,
-    body.home-page > footer {
-        width: 100%;
-        height: 36px;
-
-        padding: 0 20px;
-
-        font-size: 8px;
-        letter-spacing: 1px;
     }
 }
