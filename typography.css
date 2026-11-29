@@ -1,0 +1,211 @@
+/* ========================================
+   TYPOGRAPHY SCALE
+   全ページ共通の文字サイズ調整
+======================================== */
+
+/* ヘッダー */
+.logo {
+    font-size: 15px;
+}
+
+nav a {
+    font-size: 12px;
+}
+
+/* セクションの小見出し */
+.section-number {
+    font-size: 13px;
+}
+
+/* フッター */
+body > footer {
+    font-size: 10px;
+}
+
+/* ========================================
+   INDEX
+======================================== */
+
+.home-label {
+    font-size: 14px;
+}
+
+.home-name {
+    font-size: 16px;
+}
+
+.home-button {
+    font-size: 14px;
+}
+
+.scroll-guide-text,
+.story-progress-number {
+    font-size: 11px;
+}
+
+/* ========================================
+   ABOUT
+======================================== */
+
+.about-body .about-page .hello,
+.about-body .about-page .english-name {
+    font-size: 14px;
+}
+
+.about-body .about-introduction::before {
+    font-size: 12px;
+}
+
+.about-body .about-introduction p {
+    font-size: 18px;
+}
+
+.about-body .hometown-sub {
+    font-size: 13px;
+}
+
+.about-body .hometown-info > p:last-child {
+    font-size: 17px;
+}
+
+.about-body .favorite-intro {
+    font-size: 17px;
+}
+
+.about-body .favorite-category {
+    font-size: 15px;
+}
+
+.about-body .favorite-bottom > span {
+    font-size: 17px;
+}
+
+/* ========================================
+   WORKS
+======================================== */
+
+.works-description {
+    font-size: 17px;
+}
+
+.work-number {
+    font-size: 14px;
+}
+
+.work-placeholder {
+    font-size: 18px;
+}
+
+.work-meta span {
+    font-size: 12px;
+}
+
+.work-info > p {
+    color: #aeb9c5;
+    font-size: 16px;
+    line-height: 1.9;
+}
+
+/* ========================================
+   AWARDS
+======================================== */
+
+.awards-page-title > p:last-child {
+    font-size: 17px;
+}
+
+.award-date {
+    font-size: 24px;
+}
+
+.award-type {
+    font-size: 12px;
+}
+
+.award-content h3 {
+    font-size: 25px;
+}
+
+.award-content > p:last-child {
+    font-size: 16px;
+    line-height: 1.9;
+}
+
+/* ========================================
+   GAME / ANIME
+======================================== */
+
+.hero-label {
+    font-size: 13px;
+}
+
+.hello,
+.english-name {
+    font-size: 14px;
+}
+
+.hero-description h2 {
+    font-size: 33px;
+}
+
+.hero-description p {
+    font-size: 17px;
+}
+
+/* ========================================
+   HOBBY
+======================================== */
+
+.figure-label,
+.figure-en {
+    font-size: 15px;
+}
+
+.figure-description {
+    font-size: 17px;
+}
+
+/* ========================================
+   SMARTPHONE
+======================================== */
+
+@media (max-width: 768px) {
+    .logo {
+        font-size: 11px;
+    }
+
+    nav a {
+        font-size: 9px;
+    }
+
+    .section-number {
+        font-size: 12px;
+    }
+
+    body > footer {
+        font-size: 9px;
+    }
+
+    .about-body .about-introduction p,
+    .about-body .hometown-info > p:last-child,
+    .about-body .favorite-intro,
+    .about-body .favorite-bottom > span,
+    .works-description,
+    .work-info > p,
+    .award-content > p:last-child,
+    .hero-description p,
+    .figure-description {
+        font-size: 15px;
+    }
+
+    .favorite-category,
+    .work-meta span,
+    .award-type,
+    .hero-label,
+    .hello,
+    .english-name,
+    .figure-label,
+    .figure-en {
+        font-size: 12px;
+    }
+}
