@@ -116,6 +116,21 @@
 
     </footer>
 
-</body>
+    <script>
+        const header = document.querySelector("header");
 
+        function updateHeaderVisibility() {
+            if (window.scrollY >= 100) {
+                header.classList.add("header-visible");
+            } else {
+                header.classList.remove("header-visible");
+            }
+        }
+
+        window.addEventListener("scroll", updateHeaderVisibility);
+
+        // ページ読み込み時にも状態を確認
+        updateHeaderVisibility();
+    </script>
+</body>
 </html>

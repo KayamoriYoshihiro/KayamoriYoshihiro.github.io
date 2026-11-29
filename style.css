@@ -1586,3 +1586,32 @@ footer a:hover {
 
     max-width: 520px;
 }
+
+/* ========================================
+   スクロール表示ヘッダー
+======================================== */
+
+header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 1000;
+
+    /* 最初は画面上へ隠す */
+    transform: translateY(-100%);
+    opacity: 0;
+    pointer-events: none;
+
+    /* 表示・非表示を滑らかにする */
+    transition:
+        transform 0.4s ease,
+        opacity 0.4s ease;
+}
+
+/* スクロール後に付与されるクラス */
+header.header-visible {
+    transform: translateY(0);
+    opacity: 1;
+    pointer-events: auto;
+}
