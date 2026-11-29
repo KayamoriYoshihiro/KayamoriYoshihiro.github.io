@@ -233,7 +233,7 @@ footer a:hover {
     }
 
     .home-page::before {
-        bottom: 48px;
+        bottom: 58px;
 
         font-size:
             clamp(70px, 22vw, 150px);
