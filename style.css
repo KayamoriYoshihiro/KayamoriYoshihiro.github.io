@@ -1588,29 +1588,28 @@ footer a:hover {
 }
 
 /* ========================================
-   スクロール表示ヘッダー
+   Indexページだけヘッダーを非表示にする
 ======================================== */
 
-header {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    z-index: 1000;
-
-    /* 最初は画面上へ隠す */
+/*
+    bodyにhome-pageが付いている
+    index.htmlだけ、最初はヘッダーを隠す
+*/
+.home-page header {
     transform: translateY(-100%);
     opacity: 0;
     pointer-events: none;
 
-    /* 表示・非表示を滑らかにする */
     transition:
         transform 0.4s ease,
         opacity 0.4s ease;
 }
 
-/* スクロール後に付与されるクラス */
-header.header-visible {
+/*
+    Indexページの名前演出が終わったら
+    JavaScriptによってheader-visibleが付く
+*/
+.home-page header.header-visible {
     transform: translateY(0);
     opacity: 1;
     pointer-events: auto;
