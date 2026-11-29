@@ -2208,3 +2208,152 @@ footer {
         animation: none;
     }
 }
+
+/* ========================================
+   名前演出のスクロール進捗
+======================================== */
+
+.story-progress {
+    position: absolute;
+
+    /*
+        画面右側の中央付近に配置
+    */
+    top: 50%;
+    right: 38px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+
+    transform: translateY(-50%);
+
+    opacity: 1;
+    visibility: visible;
+
+    transition:
+        opacity 0.6s ease,
+        visibility 0.6s ease;
+
+    z-index: 6;
+    pointer-events: none;
+}
+
+/* 進捗バー全体 */
+.story-progress-track {
+    position: relative;
+
+    display: block;
+
+    width: 2px;
+    height: 240px;
+
+    background:
+        rgba(255, 255, 255, 0.12);
+
+    overflow: visible;
+}
+
+/*
+    上から下へ伸びる水色の線
+*/
+.story-progress-fill {
+    position: absolute;
+    top: 0;
+    left: 0;
+
+    width: 100%;
+
+    /*
+        JavaScriptから変更する
+    */
+    height: 0%;
+
+    background:
+        linear-gradient(
+            180deg,
+            rgba(105, 210, 255, 0.35),
+            #69d2ff
+        );
+
+    box-shadow:
+        0 0 12px rgba(105, 210, 255, 0.35);
+
+    transition:
+        height 0.12s linear;
+}
+
+/* 現在位置を示す丸 */
+.story-progress-dot {
+    position: absolute;
+
+    top: 0%;
+    left: 50%;
+
+    width: 10px;
+    height: 10px;
+
+    border: 2px solid #69d2ff;
+    border-radius: 50%;
+
+    background: #18212b;
+
+    box-shadow:
+        0 0 14px rgba(105, 210, 255, 0.55);
+
+    transform:
+        translate(-50%, -50%);
+
+    transition:
+        top 0.12s linear;
+}
+
+/* 進捗率 */
+.story-progress-number {
+    color:
+        rgba(245, 247, 250, 0.55);
+
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+
+    /*
+        数字の幅が変わっても
+        ガタつかないようにする
+    */
+    min-width: 24px;
+    text-align: center;
+    font-variant-numeric: tabular-nums;
+}
+
+/*
+    回答がフェードアウトしたら、
+    進捗バーも少し遅れて消す
+*/
+.name-story.story-fade-out .story-progress {
+    opacity: 0;
+    visibility: hidden;
+}
+
+/* ========================================
+   スマートフォン
+======================================== */
+
+@media (max-width: 768px) {
+    .story-progress {
+        right: 14px;
+    }
+
+    .story-progress-track {
+        height: 160px;
+    }
+
+    /*
+        スマートフォンでは数字を隠して
+        画面を広く使う
+    */
+    .story-progress-number {
+        display: none;
+    }
+}

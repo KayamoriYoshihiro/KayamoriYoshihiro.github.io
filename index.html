@@ -91,6 +91,27 @@
 
 </div>
 
+<!-- スクロール進捗表示 -->
+<div class="story-progress" aria-hidden="true">
+
+    <!-- 背景となる縦線 -->
+    <span class="story-progress-track">
+
+        <!-- スクロールに合わせて伸びる線 -->
+        <span class="story-progress-fill"></span>
+
+        <!-- 現在位置を示す丸 -->
+        <span class="story-progress-dot"></span>
+
+    </span>
+
+    <!-- 現在の進捗率 -->
+    <span class="story-progress-number">
+        00
+    </span>
+
+</div>
+
     </div>
 
 </section>
@@ -153,6 +174,19 @@
     /*
         元のIndexページをidで取得する
     */
+
+    /*
+    スクロール進捗表示
+    */
+const progressFill =
+    document.querySelector(".story-progress-fill");
+
+const progressDot =
+    document.querySelector(".story-progress-dot");
+
+const progressNumber =
+    document.querySelector(".story-progress-number");
+
     const homeMain =
         document.querySelector("#home-content");
 
@@ -182,6 +216,46 @@
         */
         const fadeOutStart =
             screenHeight * 2.60;
+
+            /* --------------------------------
+                スクロール進捗を計算
+            -------------------------------- */
+
+/*
+    0～fadeOutStartを
+    0～100%へ変換する
+*/
+const storyProgress =
+    Math.min(
+        Math.max(
+            scrollPosition / fadeOutStart,
+            0
+        ),
+        1
+    );
+
+const progressPercent =
+    storyProgress * 100;
+
+/*
+    線を下へ伸ばす
+*/
+progressFill.style.height =
+    `${progressPercent}%`;
+
+/*
+    丸印を線に沿って移動する
+*/
+progressDot.style.top =
+    `${progressPercent}%`;
+
+/*
+    数字を00～100で表示する
+*/
+progressNumber.textContent =
+    String(
+        Math.round(progressPercent)
+    ).padStart(2, "0");
 
         /* --------------------------------
            第2段階
