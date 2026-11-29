@@ -596,19 +596,6 @@ section {
     color: #241d30;
 }
 
-/* BRAND */
-
-.brand-link {
-    background:
-        linear-gradient(
-            135deg,
-            #ffd79a 0%,
-            #e7a85c 100%
-        );
-
-    color: #322318;
-}
-
 /* HOBBY */
 
 .hobby-link {
@@ -690,14 +677,11 @@ section {
 /* BOTTOM */
 
 .favorite-bottom h3 {
-
     font-size:
-        clamp(38px, 5vw, 60px);
+        clamp(30px, 3.5vw, 48px);
 
     line-height: 1.2;
-
     letter-spacing: -2px;
-
     margin-bottom: 16px;
 }
 
