@@ -1935,3 +1935,83 @@ header.header-visible {
         transition-duration: 0.01ms;
     }
 }
+
+/* ========================================
+   ページ全体の固定背景文字
+======================================== */
+
+/*
+    疑似要素を配置する基準
+*/
+.home-page {
+    position: relative;
+    isolation: isolate;
+}
+
+/*
+    スクロールしても動かない
+    大きな「PORTFOLIO」
+*/
+.home-page::before {
+    content: "PORTFOLIO";
+
+    position: fixed;
+    top: 50%;
+    left: 50%;
+
+    transform:
+        translate(-50%, -50%);
+
+    /*
+        画面幅に合わせて文字サイズを変える
+    */
+    font-size:
+        clamp(110px, 20vw, 360px);
+
+    font-weight: 900;
+    line-height: 1;
+    letter-spacing: -0.07em;
+    white-space: nowrap;
+
+    /*
+        背景としてうっすら表示
+    */
+    color:
+        rgba(255, 255, 255, 0.025);
+
+    pointer-events: none;
+    user-select: none;
+
+    /*
+        通常コンテンツより後ろへ配置
+    */
+    z-index: -1;
+}
+
+/*
+    名前演出と元のIndexページを
+    背景文字より前へ表示
+*/
+.name-story-section,
+.home-main,
+footer {
+    position: relative;
+    z-index: 1;
+}
+
+/* ========================================
+   スマートフォン
+======================================== */
+
+@media (max-width: 768px) {
+    .home-page::before {
+        /*
+            スマートフォンでは縦向き画面に
+            収まるサイズへ調整
+        */
+        font-size:
+            clamp(70px, 22vw, 150px);
+
+        letter-spacing: -0.08em;
+    }
+}
