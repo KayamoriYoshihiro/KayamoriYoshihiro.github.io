@@ -1621,10 +1621,10 @@ header.header-visible {
 ======================================== */
 
 /*
-    名前演出全体のスクロール距離。
+    名前演出のスクロール距離。
 
-    380vhは画面約3.8枚分。
-    回答を表示してからもスクロールする余裕を持たせる。
+    400vhなので、画面約4枚分。
+    最後の約1画面分は回答を見る時間になる。
 */
 .name-story-section {
     position: relative;
@@ -1632,18 +1632,17 @@ header.header-visible {
     width: 100%;
     max-width: none;
 
-    min-height: 380vh;
+    min-height: 400vh;
 
     margin: 0;
     padding: 0;
 }
 
 /*
-    演出内容を画面中央に固定する。
+    名前演出を画面中央に固定する。
 
-    position: fixedではなくstickyなので、
-    セクションの終端に到達すると
-    自然に上へ流れていく。
+    stickyなのでsectionの中だけ固定され、
+    sectionが終わると自然に上へ流れる。
 */
 .name-story {
     position: sticky;
@@ -1651,7 +1650,6 @@ header.header-visible {
 
     width: 100%;
     height: 100vh;
-    min-height: 600px;
 
     display: flex;
     align-items: center;
@@ -1722,10 +1720,10 @@ header.header-visible {
     filter: blur(7px);
 
     transition:
+        top 0.9s ease,
         transform 0.9s ease,
         opacity 0.9s ease,
-        filter 0.9s ease,
-        top 0.9s ease;
+        filter 0.9s ease;
 }
 
 .name-question {
@@ -1760,8 +1758,7 @@ header.header-visible {
 }
 
 /*
-    「由浩」が消えた分だけ
-    「榧森」を中央方向へ移動する
+    「榧森」を中央へ寄せる
 */
 .name-story.show-family .family-name {
     transform: translateX(0.65em);
@@ -1820,16 +1817,17 @@ header.header-visible {
 ======================================== */
 
 /*
-    名前演出の下へ普通に配置する。
+    名前演出の直下に普通に置かれる。
 
-    opacityやanimationは使用しないので、
-    スクロールした分だけ下から入ってくる。
+    フェードやアニメーションは使わない。
+    スクロールした分だけ画面下から入ってくる。
 */
 .home-main {
     position: relative;
 
-    min-height: 100vh;
+    width: 100%;
     max-width: 1180px;
+    min-height: 100vh;
 
     margin: 0 auto;
     padding: 160px 30px 80px;
@@ -1838,26 +1836,17 @@ header.header-visible {
     align-items: center;
 
     overflow: hidden;
-
-    /*
-        名前演出との境界を自然にする
-    */
-    background:
-        linear-gradient(
-            180deg,
-            #202833 0%,
-            #18212b 100%
-        );
 }
 
 /*
-    元のIndex画面は最初から通常表示する。
-    画面外の下にあるため、最初は見えない。
+    元のIndexページを常に通常表示にする。
+    最初は画面外にあるので見えない。
 */
-.home-label,
-.home-name,
-.home-links,
-.home-decoration {
+.home-main .home-content,
+.home-main .home-label,
+.home-main .home-name,
+.home-main .home-links,
+.home-main .home-decoration {
     opacity: 1;
     visibility: visible;
 }
@@ -1868,11 +1857,7 @@ header.header-visible {
 
 @media (max-width: 768px) {
     .name-story-section {
-        min-height: 360vh;
-    }
-
-    .name-story {
-        min-height: 500px;
+        min-height: 380vh;
     }
 
     .name-full {
@@ -1905,7 +1890,6 @@ header.header-visible {
     }
 }
 
-/* 動きを減らす設定を使用している端末への対応 */
 @media (prefers-reduced-motion: reduce) {
     .name-full,
     .family-name,

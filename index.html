@@ -50,29 +50,17 @@
 
     </header>
 
-
-    <!-- MAIN -->
-    <main class="home-main">
-
-        <div class="home-content">
-
-            <p class="home-label">
-                GAME PROGRAMMER PORTFOLIO
-            </p>
-
-
 <!-- ========================================
      名前の読み方 スクロール演出
 ======================================== -->
 <section class="name-story-section">
 
     <!--
-        この要素が画面内に固定される
-        sectionを抜けると自然に上へ流れる
+        この部分だけ画面に固定される
     -->
     <div class="name-story">
 
-        <!-- 最初に表示するフルネーム -->
+        <!-- 最初はフルネーム -->
         <h1 class="name-full">
             <span class="family-name">榧森</span>
             <span class="given-name">由浩</span>
@@ -96,6 +84,7 @@
 
 <!-- ========================================
      元のIndexページ
+     名前演出の下に普通に置く
 ======================================== -->
 <main class="home-main" id="home-content">
 
@@ -155,19 +144,15 @@
     const nameStory =
         document.querySelector(".name-story");
 
+    /*
+        idで元のIndexページを確実に取得する
+    */
     const homeMain =
-        document.querySelector(".home-main");
+        document.querySelector("#home-content");
 
     function updateScrollAnimation() {
-        /*
-            名前演出セクションの開始位置から
-            どれだけスクロールしたかを取得する
-        */
-        const sectionTop =
-            storySection.offsetTop;
-
         const scrollPosition =
-            Math.max(0, window.scrollY - sectionTop);
+            window.scrollY;
 
         const screenHeight =
             window.innerHeight;
@@ -179,14 +164,14 @@
             screenHeight * 0.35;
 
         const questionStart =
-            screenHeight * 0.85;
+            screenHeight * 0.90;
 
         const answerStart =
-            screenHeight * 1.45;
+            screenHeight * 1.50;
 
         /*
-            第2段階
-            「榧森」だけ残す
+            1. 最初は「榧森 由浩」
+            2. 途中で「榧森」だけ残す
         */
         if (scrollPosition >= familyStart) {
             nameStory.classList.add("show-family");
@@ -195,8 +180,7 @@
         }
 
         /*
-            第3段階
-            質問を表示する
+            「Q. なんと読むんですか？」を表示
         */
         if (scrollPosition >= questionStart) {
             nameStory.classList.add("show-question");
@@ -205,8 +189,7 @@
         }
 
         /*
-            第4段階
-            回答を表示する
+            「A. カヤモリです。」を表示
         */
         if (scrollPosition >= answerStart) {
             nameStory.classList.add("show-answer");
@@ -215,17 +198,13 @@
         }
 
         /*
-            元のIndexページが画面下から
-            少し見え始めたタイミングで
+            元のIndexページが画面上部へ来たら
             ヘッダーを表示する
         */
         const homePosition =
             homeMain.getBoundingClientRect();
 
-        const headerStartPosition =
-            window.innerHeight * 0.85;
-
-        if (homePosition.top <= headerStartPosition) {
+        if (homePosition.top <= 80) {
             header.classList.add("header-visible");
         } else {
             header.classList.remove("header-visible");
@@ -244,5 +223,8 @@
     );
 
     updateScrollAnimation();
-</script></body>
+</script>
+
+</body>
+
 </html>
