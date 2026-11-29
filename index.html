@@ -138,14 +138,11 @@
     const header =
         document.querySelector("header");
 
-    const storySection =
-        document.querySelector(".name-story-section");
-
     const nameStory =
         document.querySelector(".name-story");
 
     /*
-        idで元のIndexページを確実に取得する
+        元のIndexページをidで取得する
     */
     const homeMain =
         document.querySelector("#home-content");
@@ -158,7 +155,7 @@
             window.innerHeight;
 
         /*
-            各演出の開始位置
+            各演出を開始するスクロール位置
         */
         const familyStart =
             screenHeight * 0.35;
@@ -170,41 +167,73 @@
             screenHeight * 1.50;
 
         /*
-            1. 最初は「榧森 由浩」
-            2. 途中で「榧森」だけ残す
+            回答を表示してから、
+            画面高さの約80%分スクロールすると
+            フェードアウトを開始する
         */
+        const fadeOutStart =
+            screenHeight * 2.30;
+
+        /* --------------------------------
+           第2段階
+           「由浩」を消して「榧森」だけ残す
+        -------------------------------- */
+
         if (scrollPosition >= familyStart) {
             nameStory.classList.add("show-family");
         } else {
             nameStory.classList.remove("show-family");
         }
 
-        /*
-            「Q. なんと読むんですか？」を表示
-        */
+        /* --------------------------------
+           第3段階
+           質問を表示する
+        -------------------------------- */
+
         if (scrollPosition >= questionStart) {
             nameStory.classList.add("show-question");
         } else {
             nameStory.classList.remove("show-question");
         }
 
-        /*
-            「A. カヤモリです。」を表示
-        */
+        /* --------------------------------
+           第4段階
+           回答を表示する
+        -------------------------------- */
+
         if (scrollPosition >= answerStart) {
             nameStory.classList.add("show-answer");
         } else {
             nameStory.classList.remove("show-answer");
         }
 
-        /*
-            元のIndexページが画面上部へ来たら
-            ヘッダーを表示する
-        */
+        /* --------------------------------
+           第5段階
+           名前・質問・回答をフェードアウト
+        -------------------------------- */
+
+        if (scrollPosition >= fadeOutStart) {
+            nameStory.classList.add("story-fade-out");
+        } else {
+            nameStory.classList.remove("story-fade-out");
+        }
+
+        /* --------------------------------
+           元のIndexページが見え始めたら
+           ヘッダーを表示する
+        -------------------------------- */
+
         const homePosition =
             homeMain.getBoundingClientRect();
 
-        if (homePosition.top <= 80) {
+        /*
+            Indexページの上端が
+            画面下から150pxほど入ったら表示
+        */
+        const headerStartPosition =
+            window.innerHeight - 150;
+
+        if (homePosition.top <= headerStartPosition) {
             header.classList.add("header-visible");
         } else {
             header.classList.remove("header-visible");
@@ -222,7 +251,12 @@
         updateScrollAnimation
     );
 
+    /*
+        再読み込み時にも、
+        現在位置に合った状態を反映する
+    */
     updateScrollAnimation();
+
 </script>
 
 </body>

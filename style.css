@@ -1632,7 +1632,7 @@ header.header-visible {
     width: 100%;
     max-width: none;
 
-    min-height: 400vh;
+    min-height: 440vh;
 
     margin: 0;
     padding: 0;
@@ -1813,6 +1813,41 @@ header.header-visible {
 }
 
 /* ========================================
+   第5段階
+   名前演出全体をフェードアウト
+======================================== */
+
+/*
+    回答を表示したあと、
+    名前・質問・回答をまとめて消す
+*/
+.name-story.story-fade-out .name-full,
+.name-story.story-fade-out .name-question,
+.name-story.story-fade-out .name-answer {
+    opacity: 0;
+    filter: blur(10px);
+}
+
+/*
+    名前は少し上へ移動しながら消す
+*/
+.name-story.story-fade-out .name-full {
+    transform:
+        translate(
+            -50%,
+            calc(-50% - 110px)
+        );
+}
+
+/*
+    質問・回答も少し上へ移動しながら消す
+*/
+.name-story.story-fade-out .name-question,
+.name-story.story-fade-out .name-answer {
+    transform: translate(-50%, -35px);
+}
+
+/* ========================================
    元のIndexページ
 ======================================== */
 
@@ -1857,7 +1892,7 @@ header.header-visible {
 
 @media (max-width: 768px) {
     .name-story-section {
-        min-height: 380vh;
+        min-height: 420vh;
     }
 
     .name-full {
