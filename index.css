@@ -148,25 +148,41 @@ section {
 }
 
 /* ========================================
-   FOOTER
+   INDEX FOOTER
 ======================================== */
 
 footer {
-    width: min(1180px, calc(100% - 60px));
+    position: fixed;
+    left: 50%;
+    bottom: 0;
 
-    margin: 0 auto;
-    padding: 50px 0 65px;
+    width: min(1180px, calc(100% - 60px));
+    height: 42px;
+
+    margin: 0;
+    padding: 0;
 
     display: flex;
+    align-items: center;
     justify-content: space-between;
 
+    transform: translateX(-50%);
+
     border-top:
-        1px solid rgba(255, 255, 255, 0.09);
+        1px solid rgba(255, 255, 255, 0.07);
+
+    background:
+        rgba(24, 33, 43, 0.88);
+
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
 
     color: #768390;
 
-    font-size: 10px;
-    letter-spacing: 2px;
+    font-size: 9px;
+    letter-spacing: 1.8px;
+
+    z-index: 40;
 }
 
 footer a {
@@ -208,7 +224,21 @@ footer a:hover {
 
     footer {
         width: calc(100% - 40px);
-        padding: 40px 0 50px;
+        height: 36px;
+
+        padding: 0;
+
+        font-size: 8px;
+        letter-spacing: 1.2px;
+    }
+
+    .home-page::before {
+        bottom: 48px;
+
+        font-size:
+            clamp(70px, 22vw, 150px);
+
+        letter-spacing: -0.08em;
     }
 }
 
@@ -763,28 +793,22 @@ transition:
    ページ全体の固定背景文字
 ======================================== */
 
-/*
-    疑似要素を配置する基準
-*/
 .home-page {
     position: relative;
     isolation: isolate;
 }
 
-/*
-    スクロールしても動かない
-    大きな「PORTFOLIO」
-*/
 .home-page::before {
     content: "PORTFOLIO";
 
     position: fixed;
 
-    /* 画面下から20pxの位置に固定 */
-    bottom: 20px;
-    left: 50%;
+    /*
+        42pxのフッターより上へ配置
+    */
+    bottom: 58px;
 
-    /* 横方向だけ中央揃え */
+    left: 50%;
     transform: translateX(-50%);
 
     font-size:
@@ -800,31 +824,7 @@ transition:
 
     pointer-events: none;
     user-select: none;
-    z-index: -1;
 
-    /*
-        画面幅に合わせて文字サイズを変える
-    */
-    font-size:
-        clamp(110px, 20vw, 360px);
-
-    font-weight: 900;
-    line-height: 1;
-    letter-spacing: -0.07em;
-    white-space: nowrap;
-
-    /*
-        背景としてうっすら表示
-    */
-    color:
-        rgba(255, 255, 255, 0.025);
-
-    pointer-events: none;
-    user-select: none;
-
-    /*
-        通常コンテンツより後ろへ配置
-    */
     z-index: -1;
 }
 
