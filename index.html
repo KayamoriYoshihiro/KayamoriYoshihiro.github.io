@@ -60,67 +60,14 @@
 <!-- ========================================
      名前の読み方 スクロール演出
 ======================================== -->
-<section class="name-story-section">
-
-    <!--
-        この部分だけ画面に固定される
-    -->
-    <div class="name-story">
-
-        <!-- 最初はフルネーム -->
-        <h1 class="name-full">
-            <span class="family-name">榧森</span>
-            <span class="given-name">由浩</span>
-        </h1>
-
-        <!-- 質問 -->
-        <p class="name-question">
-            <span class="story-prefix">Q.</span>
-            この苗字なんと読むんですか？
-        </p>
-
-        <!-- 回答 -->
-        <p class="name-answer">
-            <span class="story-prefix">A.</span>
-            カヤモリです。
-        </p>
-
-        <!-- 下へのスクロール案内 -->
-<div class="scroll-guide" aria-hidden="true">
-
-    <span class="scroll-guide-text">
-        SLOW SCROLL
-    </span>
-
-    <span class="scroll-guide-line"></span>
-
-    <span class="scroll-guide-arrow"></span>
-
-</div>
-
-<!-- スクロール進捗表示 -->
-<div class="story-progress" aria-hidden="true">
-
-    <!-- 背景となる縦線 -->
-    <span class="story-progress-track">
-
-        <!-- スクロールに合わせて伸びる線 -->
-        <span class="story-progress-fill"></span>
-
-        <!-- 現在位置を示す丸 -->
-        <span class="story-progress-dot"></span>
-
-    </span>
-
-    <!-- 現在の進捗率 -->
-    <span class="story-progress-number">
-        00
-    </span>
-
-</div>
-
+<section class="name-story-section" aria-label="名前のオープニング">
+    <div class="name-story" id="nameIntro">
+        <div class="intro-name-group">
+            <p class="intro-furigana">Kayamori Yoshihiro</p>
+            <h1 class="intro-japanese">榧森 由浩</h1>
+        </div>
+        <button type="button" class="intro-skip" id="introSkip">SKIP →</button>
     </div>
-
 </section>
 
 <!-- ========================================
@@ -172,180 +119,46 @@
     </footer>
 
 <script>
-    const body =
-        document.body;
+(() => {
+    const body = document.body;
+    const intro = document.getElementById("nameIntro");
+    const skip = document.getElementById("introSkip");
+    const header = document.querySelector("header");
+    let timers = [];
+    let completed = false;
 
-    const header =
-        document.querySelector("header");
-
-    const nameStory =
-        document.querySelector(".name-story");
-
-    /*
-        スクロール進捗表示
-    */
-    const progressFill =
-        document.querySelector(".story-progress-fill");
-
-    const progressDot =
-        document.querySelector(".story-progress-dot");
-
-    const progressNumber =
-        document.querySelector(".story-progress-number");
-
-    function updateScrollAnimation() {
-        const scrollPosition =
-            window.scrollY;
-
-        const screenHeight =
-            window.innerHeight;
-
-        /* --------------------------------
-           各演出を開始する位置
-        -------------------------------- */
-
-        /*
-            「榧森」だけ残す
-        */
-        const familyStart =
-            screenHeight * 0.35;
-
-        /*
-            質問を表示する
-        */
-        const questionStart =
-            screenHeight * 0.90;
-
-        /*
-            回答を表示する
-        */
-        const answerStart =
-            screenHeight * 1.80;
-
-        /*
-            名前・質問・回答を消す
-        */
-        const fadeOutStart =
-            screenHeight * 2.60;
-
-        /*
-            回答が消えたあと、
-            もう少しスクロールしてから
-            Indexページを表示する
-        */
-        const indexStart =
-            screenHeight * 3.60;
-
-        /* --------------------------------
-           スクロール進捗
-        -------------------------------- */
-
-        /*
-            最後のIndex表示地点を100%とする
-        */
-        const storyProgress =
-            Math.min(
-                Math.max(
-                    scrollPosition / indexStart,
-                    0
-                ),
-                1
-            );
-
-        const progressPercent =
-            storyProgress * 100;
-
-        if (progressFill) {
-            progressFill.style.height =
-                `${progressPercent}%`;
-        }
-
-        if (progressDot) {
-            progressDot.style.top =
-                `${progressPercent}%`;
-        }
-
-        if (progressNumber) {
-            progressNumber.textContent =
-                String(
-                    Math.round(progressPercent)
-                ).padStart(2, "0");
-        }
-
-        /* --------------------------------
-           第2段階
-           「由浩」を消す
-        -------------------------------- */
-
-        if (scrollPosition >= familyStart) {
-            nameStory.classList.add("show-family");
-        } else {
-            nameStory.classList.remove("show-family");
-        }
-
-        /* --------------------------------
-           第3段階
-           質問を表示する
-        -------------------------------- */
-
-        if (scrollPosition >= questionStart) {
-            nameStory.classList.add("show-question");
-        } else {
-            nameStory.classList.remove("show-question");
-        }
-
-        /* --------------------------------
-           第4段階
-           回答を表示する
-        -------------------------------- */
-
-        if (scrollPosition >= answerStart) {
-            nameStory.classList.add("show-answer");
-        } else {
-            nameStory.classList.remove("show-answer");
-        }
-
-        /* --------------------------------
-           第5段階
-           名前・質問・回答を消す
-        -------------------------------- */
-
-        if (scrollPosition >= fadeOutStart) {
-            nameStory.classList.add("story-fade-out");
-        } else {
-            nameStory.classList.remove("story-fade-out");
-        }
-
-        /* --------------------------------
-           第6段階
-           Indexページをフェード表示
-        -------------------------------- */
-
-        if (scrollPosition >= indexStart) {
-            body.classList.add("index-visible");
-            header.classList.add("header-visible");
-        } else {
-            body.classList.remove("index-visible");
-            header.classList.remove("header-visible");
-        }
+    function finishIntro() {
+        if (completed) return;
+        completed = true;
+        timers.forEach(clearTimeout);
+        body.classList.add("index-visible");
+        header.classList.add("header-visible");
+        intro.classList.add("intro-finished");
+        skip.disabled = true;
     }
 
-    window.addEventListener(
-        "scroll",
-        updateScrollAnimation,
-        { passive: true }
-    );
+    // 日本語名 → ふりがな → HOME の順で自動進行
+    function startIntro() {
+        window.scrollTo(0, 0);
+        timers.push(setTimeout(() => intro.classList.add("intro-name-visible"), 250));
+        timers.push(setTimeout(() => intro.classList.add("intro-reading-visible"), 1350));
+        timers.push(setTimeout(finishIntro, 3200));
+    }
 
-    window.addEventListener(
-        "resize",
-        updateScrollAnimation
-    );
+    skip.addEventListener("click", finishIntro);
+    // ホイールやタッチ操作で急ぐ場合も、すぐHOMEを表示
+    window.addEventListener("wheel", finishIntro, { once: true, passive: true });
+    window.addEventListener("touchmove", finishIntro, { once: true, passive: true });
+    window.addEventListener("keydown", event => {
+        if (["PageDown", "ArrowDown", " ", "Enter"].includes(event.key)) finishIntro();
+    });
 
-    /*
-        ページを途中で再読み込みしても、
-        現在位置に合った表示にする
-    */
-    updateScrollAnimation();
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        finishIntro();
+    } else {
+        startIntro();
+    }
+})();
 </script>
 
 </body>
