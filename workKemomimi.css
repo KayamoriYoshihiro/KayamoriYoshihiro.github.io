@@ -1,0 +1,45 @@
+/* KEMOMIMI project detail */
+.kemomimi-page { overflow-x: hidden; }
+.kemomimi-page section { width: min(1320px, calc(100% - 80px)); }
+.km-hero { padding-top: 185px; padding-bottom: 145px; min-height: 82vh; display: flex; flex-direction: column; justify-content: center; }
+.km-eyebrow { margin: 24px 0; color:#9daebd; font-size: 13px; letter-spacing:.25em; font-weight:700; }
+.km-hero h1 { font-size: clamp(64px, 11vw, 156px); line-height: .94; letter-spacing: -.065em; }
+.km-hero h1 span { display:block; color:#69d2ff; font-size: clamp(25px, 4.8vw, 65px); letter-spacing:.16em; margin-top:18px; }
+.km-lead { max-width: 850px; margin-top: 48px; font-size: clamp(18px, 2vw, 24px); line-height: 1.9; color:#d0dbe4; }
+.km-tags { display:flex; flex-wrap:wrap; gap:10px; margin-top:34px; }
+.km-tags span { padding: 8px 15px; border:1px solid rgba(105,210,255,.27); border-radius:40px; color:#a9dff3; font-size:13px; }
+.km-jump { width:max-content; margin-top:54px; color:#69d2ff; font-size:14px; font-weight:700; }
+.km-overview { border-top:1px solid #33404b; padding-top:105px; padding-bottom:125px; display:grid; grid-template-columns: .7fr 1.3fr; gap:70px; }
+.kemomimi-page h2 { font-size:clamp(40px,5vw,70px); letter-spacing:-.055em; line-height:1.2; margin:18px 0 50px; }
+.km-overview h2 { margin:0; }
+.km-overview p { color:#c3ced8; font-size:18px; line-height:2.05; }
+.km-muted, .km-overview p.km-muted { color:#91a2b1; font-size:14px; margin-top:20px; }
+.km-features { padding-top:110px; padding-bottom:140px; border-top:1px solid #33404b; }
+.km-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:22px; }
+.km-card { background:rgba(255,255,255,.035); border:1px solid rgba(255,255,255,.1); border-radius:22px; padding:38px; min-height:285px; }
+.km-card > span { color:#69d2ff; font-size:12px; font-weight:700; letter-spacing:.2em; }
+.km-card h3 { font-size:clamp(23px,2.4vw,32px); line-height:1.35; margin:28px 0 17px; }
+.km-card p { color:#b9c6d2; font-size:16px; line-height:1.95; }
+.km-architecture, .km-gallery { border-top:1px solid #33404b; padding-top:110px; padding-bottom:130px; }
+.km-points { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:22px; }
+.km-points > div { border-top:2px solid #69d2ff; padding-top:22px; }
+.km-points strong { color:#69d2ff; font-size:25px; }
+.km-points p { margin-top:18px; font-size:17px; line-height:1.9; color:#c3ced8; }
+.km-placeholder { min-height:340px; background:linear-gradient(135deg,#263b4c,#1b2835); border:1px dashed #527086; border-radius:22px; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; padding:25px; }
+.km-placeholder span { color:#69d2ff; font-size:14px; letter-spacing:.25em; font-weight:700; }
+.km-placeholder p { margin-top:18px; color:#aab9c5; font-size:16px; }
+.km-end { padding:30px 0 100px; display:flex; align-items:center; justify-content:space-between; gap:20px; }
+.km-end p { color:#8092a3; font-size:13px; letter-spacing:.25em; }
+.km-end a { border:1px solid #69d2ff; color:#69d2ff; border-radius:10px; padding:15px 22px; font-weight:700; }
+@media(max-width:768px) {
+ .kemomimi-page section { width:calc(100% - 40px); }
+ .km-hero { padding-top:140px; padding-bottom:95px; min-height:75vh; }
+ .km-hero h1 { font-size:clamp(44px,12vw,76px); }
+ .km-hero h1 span { font-size:clamp(21px,6vw,34px); letter-spacing:.09em; }
+ .km-overview { grid-template-columns:1fr; gap:28px; padding:75px 0; }
+ .km-overview p { font-size:16px; }
+ .km-features,.km-architecture,.km-gallery { padding:75px 0; }
+ .km-grid,.km-points { grid-template-columns:1fr; }
+ .km-card { min-height:0; padding:28px; }
+ .km-end { flex-direction:column; align-items:flex-start; }
+}

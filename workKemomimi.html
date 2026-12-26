@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KEMOMIMI | Works | 榧森由浩</title>
+<link rel="stylesheet" href="common.css">
+<link rel="stylesheet" href="kemomimi.css">
+<link rel="stylesheet" href="typography.css">
+</head>
+<body class="kemomimi-page">
+<header><div class="header-inner"><a class="logo" href="index.html">KAYAMORI YOSHIHIRO</a><nav><a href="index.html">HOME</a><a href="about.html">ABOUT</a><a href="works.html">WORKS</a><a href="awards.html">AWARDS</a></nav></div></header>
+<main>
+<section class="km-hero">
+  <p class="section-number">MY WORKS / 01</p>
+  <p class="km-eyebrow">PERSONAL DEVELOPMENT · C++ / DIRECTX 11</p>
+  <h1>KEMOMIMI<span>SIMULATION</span></h1>
+  <p class="km-lead">ケモミミキャラクターの動きや反応を、ゲーム・デスクトップ・VRで楽しむための3Dシミュレーション。</p>
+  <div class="km-tags"><span>C++</span><span>DirectX 11</span><span>OpenXR</span><span>DirectComposition</span><span>ImGui</span></div>
+  <a class="km-jump" href="#features">実装機能を見る ↓</a>
+</section>
+<section class="km-overview">
+  <div><p class="section-number">OVERVIEW</p><h2>作品概要</h2></div>
+  <div><p>KEMOMIMIは、3Dキャラクターのアニメーションや髪・耳・衣服の動き、ユーザーとのインタラクションを扱う個人制作のシミュレーターです。通常の3D表示に加え、デスクトップマスコットモードやMeta Quest 3を使用するVRモードにも取り組んでいます。</p><p class="km-muted">以下は開発中に実装・試作してきた機能の紹介です。環境やビルドによって利用可能な機能は異なる場合があります。</p></div>
+</section>
+<section class="km-features" id="features"><p class="section-number">IMPLEMENTATION</p><h2>主な実装機能</h2>
+  <div class="km-grid">
+    <article class="km-card"><span>01 / CHARACTER</span><h3>キャラクターとモーション</h3><p>キャラクターモデルの表示、待機・ランダムモーション、プレイヤー切り替え、登場・退場演出などを扱います。自然な見た目と動きのつながりを重視しています。</p></article>
+    <article class="km-card"><span>02 / PHYSICS</span><h3>髪・耳・衣服の物理表現</h3><p>髪やケモミミ、衣服の揺れを調整。外力を受けて変形し、離すと揺れ戻るような反応や、耳への接触・押し込み表現を試作しています。</p></article>
+    <article class="km-card"><span>03 / DESKTOP</span><h3>デスクトップマスコット</h3><p>透過表示を利用してキャラクターをデスクトップ上に配置。ウィンドウを足場として歩く・乗る・落下する動き、ドラッグ、視線追従などに取り組んでいます。</p></article>
+    <article class="km-card"><span>04 / VR</span><h3>Meta Quest 3 / OpenXR</h3><p>OpenXRとDirectX 11を用いた左右眼描画、頭部位置・回転のトラッキング、コントローラーのスティック移動・旋回に対応するVR鑑賞モードを開発しています。</p></article>
+    <article class="km-card"><span>05 / INTERACTION</span><h3>VRハンドと耳への接触</h3><p>コントローラーに追従する左右の手を3D表示し、手のひらと耳の接触判定や押し込み反応を試作。判定位置の可視化と調整にも対応しています。</p></article>
+    <article class="km-card"><span>06 / TOOLS</span><h3>ImGuiによる調整</h3><p>歩行速度、接地補正、登場演出、手の表示角度や接触判定などを実行中に確認・調整できるよう、デバッグ用UIを活用しています。</p></article>
+  </div>
+</section>
+<section class="km-architecture"><p class="section-number">TECHNICAL FOCUS</p><h2>技術的な工夫</h2>
+  <div class="km-points"><div><strong>01</strong><p>DirectX 11による3D描画と、デスクトップ透過表示の組み合わせ。</p></div><div><strong>02</strong><p>OpenXRのトラッキング姿勢と仮想ワールド側の旋回を分離し、左右眼で一貫した変換を使用。</p></div><div><strong>03</strong><p>物理挙動や当たり判定をImGuiで可視化・調整し、実機テストを繰り返す開発方法。</p></div></div>
+</section>
+<section class="km-gallery"><p class="section-number">MEDIA</p><h2>スクリーンショット・動画</h2><div class="km-placeholder"><span>SCREENSHOTS / MOVIE</span><p>ここにゲーム画面やVR動作動画を追加できます。</p></div><p class="km-muted">公開用の画像・動画は、実際の動作を確認したものに差し替えてください。</p></section>
+<section class="km-end"><p>MORE WORKS</p><a href="works.html">← 作品一覧へ戻る</a></section>
+</main>
+<footer><p>© 2026 KAYAMORI YOSHIHIRO</p><a href="#">BACK TO TOP ↑</a></footer>
+</body>
+</html>
