@@ -57,60 +57,27 @@
 
     </header>
 
-<!-- ========================================
-     名前の読み方 スクロール演出
-======================================== -->
-<section class="name-story-section" aria-label="名前のオープニング">
-    <div class="name-story" id="nameIntro">
-        <div class="intro-name-group">
-            <p class="intro-furigana">Kayamori Yoshihiro</p>
-            <h1 class="intro-japanese">榧森 由浩</h1>
-        </div>
-        <button type="button" class="intro-skip" id="introSkip">SKIP →</button>
+<main class="morph-home" id="home-content">
+  <div class="morph-shell">
+    <div class="morph-identity">
+      <p class="morph-furigana">Kayamori Yoshihiro</p>
+      <h1 class="morph-name">榧森 由浩</h1>
+      <p class="morph-label">GAME PROGRAMMER PORTFOLIO</p>
+      <div class="morph-links">
+        <a href="works.html" class="morph-button primary">MY WORKS <span>↗</span></a>
+        <a href="about.html" class="morph-button secondary">ABOUT ME <span>↗</span></a>
+      </div>
     </div>
-</section>
-
-<!-- ========================================
-     元のIndexページ
-     名前演出の下に普通に置く
-======================================== -->
-<main class="home-main" id="home-content">
-
-    <div class="home-content">
-
-        <p class="home-label">
-            GAME PROGRAMMER PORTFOLIO
-        </p>
-
-        <h1>
-            榧森 由浩
-        </h1>
-
-        <p class="home-name">
-            KAYAMORI YOSHIHIRO
-        </p>
-
-        <div class="home-links">
-
-            <a href="about.html"
-               class="home-button">
-                ABOUT ME
-                <span>↗</span>
-            </a>
-
-            <a href="works.html"
-               class="home-button secondary">
-                MY WORKS
-                <span>↗</span>
-            </a>
-
-        </div>
-
-    </div>
-
+    <aside class="morph-specialty" aria-label="専門分野">
+      <p class="morph-specialty-title">SPECIALTY</p>
+      <p><span>01</span>C++ / DirectX 11</p>
+      <p><span>02</span>Gameplay Programming</p>
+      <p><span>03</span>Physics Simulation</p>
+    </aside>
+  </div>
+  <button type="button" class="morph-skip" id="morphSkip">SKIP →</button>
 </main>
-
-    <footer>
+<footer>
 
         <p>
             © 2026 KAYAMORI YOSHIHIRO
@@ -120,47 +87,32 @@
 
 <script>
 (() => {
-    const body = document.body;
-    const intro = document.getElementById("nameIntro");
-    const skip = document.getElementById("introSkip");
-    const header = document.querySelector("header");
-    let timers = [];
-    let completed = false;
-
-    function finishIntro() {
-        if (completed) return;
-        completed = true;
-        timers.forEach(clearTimeout);
-        body.classList.add("index-visible");
-        header.classList.add("header-visible");
-        intro.classList.add("intro-finished");
-        skip.disabled = true;
-    }
-
-    // 日本語名 → ふりがな → HOME の順で自動進行
-    function startIntro() {
-        window.scrollTo(0, 0);
-        timers.push(setTimeout(() => intro.classList.add("intro-name-visible"), 250));
-        timers.push(setTimeout(() => intro.classList.add("intro-reading-visible"), 1550));
-        timers.push(setTimeout(finishIntro, 3800));
-    }
-
-    skip.addEventListener("click", finishIntro);
-    // ホイールやタッチ操作で急ぐ場合も、すぐHOMEを表示
-    window.addEventListener("wheel", finishIntro, { once: true, passive: true });
-    window.addEventListener("touchmove", finishIntro, { once: true, passive: true });
-    window.addEventListener("keydown", event => {
-        if (["PageDown", "ArrowDown", " ", "Enter"].includes(event.key)) finishIntro();
-    });
-
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-        finishIntro();
-    } else {
-        startIntro();
-    }
+  const body = document.body;
+  const skip = document.getElementById('morphSkip');
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let timers = [];
+  let done = false;
+  function complete() {
+    if (done) return;
+    done = true;
+    timers.forEach(clearTimeout);
+    body.classList.add('morph-start', 'morph-reading', 'morph-complete');
+    skip.disabled = true;
+  }
+  skip.addEventListener('click', complete);
+  window.addEventListener('wheel', complete, {once:true, passive:true});
+  window.addEventListener('touchmove', complete, {once:true, passive:true});
+  window.addEventListener('keydown', e => {
+    if (['PageDown','ArrowDown',' '].includes(e.key)) complete();
+  });
+  if (reduced) {
+    complete();
+  } else {
+    timers.push(setTimeout(() => body.classList.add('morph-start'), 100));
+    timers.push(setTimeout(() => body.classList.add('morph-reading'), 1100));
+    timers.push(setTimeout(complete, 2400));
+  }
 })();
 </script>
-
 </body>
-
 </html>
