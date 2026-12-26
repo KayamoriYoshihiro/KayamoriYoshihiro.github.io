@@ -164,3 +164,30 @@
   .morph-identity, .morph-name, .morph-furigana, .morph-label,
   .morph-links, .morph-specialty, .home-page header { transition: none; }
 }
+
+/* Keep surname and given-name readings aligned with their kanji. */
+.morph-name-grid { display: inline-grid; width: max-content; max-width: 100%; }
+.morph-furigana, .morph-name {
+  display: grid;
+  grid-template-columns: max-content max-content;
+  column-gap: .28em;
+  justify-content: start;
+  text-align: left;
+}
+.morph-furigana { column-gap: 1.8em; margin-left: .035em; }
+.morph-furigana span, .morph-name span { display: block; }
+@media (max-width: 520px) {
+  .morph-furigana { column-gap: .8em; }
+  .morph-name { column-gap: .2em; }
+}
+
+.morph-name-grid { grid-template-columns: max-content max-content; column-gap: clamp(10px, 2vw, 36px); }
+.morph-furigana, .morph-name { display: contents; }
+.morph-furigana span { grid-row: 1; font-size: clamp(15px, 1.7vw, 23px); color:#69d2ff; font-weight:600; letter-spacing:.1em; opacity:0; transform:translateY(-25px); transition:opacity .85s ease, transform .85s ease; }
+.morph-furigana span:first-child, .morph-name span:first-child { grid-column:1; }
+.morph-furigana span:last-child, .morph-name span:last-child { grid-column:2; }
+.morph-name span { grid-row:2; font-size:clamp(58px, 9.8vw, 148px); font-weight:800; letter-spacing:-.065em; line-height:1.12; white-space:nowrap; opacity:0; transform:translateY(42px); filter:blur(7px); transition:opacity 1s ease,transform 1s ease,filter 1s ease; }
+.home-page.morph-start .morph-name span { opacity:1; transform:translateY(0); filter:blur(0); }
+.home-page.morph-reading .morph-furigana span { opacity:1; transform:translateY(0); }
+@media(max-width:900px){ .morph-name span { font-size:clamp(44px,10vw,90px); } }
+@media(max-width:520px){ .morph-name span { font-size:clamp(38px,10.5vw,56px); } .morph-furigana span { font-size:14px; letter-spacing:.03em; } }
