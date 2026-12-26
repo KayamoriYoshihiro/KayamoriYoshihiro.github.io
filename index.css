@@ -191,3 +191,28 @@
 .home-page.morph-reading .morph-furigana span { opacity:1; transform:translateY(0); }
 @media(max-width:900px){ .morph-name span { font-size:clamp(44px,10vw,90px); } }
 @media(max-width:520px){ .morph-name span { font-size:clamp(38px,10.5vw,56px); } .morph-furigana span { font-size:14px; letter-spacing:.03em; } }
+
+/* Balanced readings: center each romanized name over its kanji. */
+.morph-name-grid {
+  grid-template-columns: max-content max-content;
+  column-gap: clamp(18px, 3vw, 52px);
+  align-items: end;
+}
+.morph-furigana span {
+  justify-self: center;
+  text-align: center;
+  font-size: clamp(20px, 2.15vw, 32px);
+  font-weight: 650;
+  letter-spacing: .14em;
+  line-height: 1.25;
+  padding-bottom: clamp(15px, 2.2vw, 30px);
+}
+.morph-name span { justify-self: center; }
+@media (max-width: 900px) {
+  .morph-name-grid { column-gap: clamp(12px, 2vw, 28px); }
+  .morph-furigana span { font-size: clamp(16px, 2.8vw, 24px); letter-spacing: .08em; }
+}
+@media (max-width: 520px) {
+  .morph-name-grid { column-gap: 10px; }
+  .morph-furigana span { font-size: clamp(13px, 3.5vw, 18px); letter-spacing: .02em; padding-bottom: 14px; }
+}
