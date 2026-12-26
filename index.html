@@ -141,8 +141,8 @@
     function startIntro() {
         window.scrollTo(0, 0);
         timers.push(setTimeout(() => intro.classList.add("intro-name-visible"), 250));
-        timers.push(setTimeout(() => intro.classList.add("intro-reading-visible"), 1350));
-        timers.push(setTimeout(finishIntro, 3200));
+        timers.push(setTimeout(() => intro.classList.add("intro-reading-visible"), 1550));
+        timers.push(setTimeout(finishIntro, 3800));
     }
 
     skip.addEventListener("click", finishIntro);

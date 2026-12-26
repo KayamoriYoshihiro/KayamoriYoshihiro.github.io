@@ -964,14 +964,14 @@ footer {
 }
 .intro-japanese {
     margin: 0;
-    font-size: clamp(52px, 10vw, 132px);
+    font-size: clamp(64px, 13vw, 190px);
     line-height: 1.15;
     letter-spacing: -0.065em;
     white-space: nowrap;
     opacity: 0;
     filter: blur(8px);
-    transform: translateY(12px);
-    transition: opacity 0.9s ease, filter 0.9s ease, transform 0.9s ease;
+    transform: translateY(58px) scale(0.94);
+    transition: opacity 1.05s ease, filter 1.05s ease, transform 1.05s cubic-bezier(0.16, 1, 0.3, 1);
 }
 .intro-furigana {
     margin: 0;
@@ -981,8 +981,8 @@ footer {
     color: #69d2ff;
     opacity: 0;
     filter: blur(6px);
-    transform: translateY(8px);
-    transition: opacity 0.8s ease, filter 0.8s ease, transform 0.8s ease;
+    transform: translateY(-28px);
+    transition: opacity 0.85s ease, filter 0.85s ease, transform 0.85s cubic-bezier(0.16, 1, 0.3, 1);
 }
 .intro-name-visible .intro-japanese,
 .intro-reading-visible .intro-furigana {
@@ -1019,7 +1019,7 @@ footer {
 }
 @media (max-width: 768px) {
     .intro-name-group { gap: 14px; }
-    .intro-japanese { font-size: clamp(44px, 13vw, 72px); }
+    .intro-japanese { font-size: clamp(48px, 14vw, 90px); }
     .intro-furigana { font-size: 14px; letter-spacing: 0.1em; }
     .intro-skip { right: 20px; bottom: 25px; }
 }
@@ -1027,3 +1027,6 @@ footer {
     .intro-japanese, .intro-furigana, .home-page .name-story,
     .home-page .home-main { transition: none; }
 }
+
+/* Large-name entrance settles at its original scale. */
+.intro-name-visible .intro-japanese { transform: translateY(0) scale(1); }
